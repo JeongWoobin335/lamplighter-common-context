@@ -1,0 +1,27 @@
+---
+name: grounded_authorship_principle
+description: "Standing root workspace principle: authoring in the vault is trustworthy to the degree that new structure derives from a grounding that already stands -- an existing identity or chain, a recognized source concept, or a settled authoritative why -- rather than being originated from nothing, because a structure invented to fill an absent grounding looks the same on the surface as a genuinely grounded one yet rests on nothing, and everything downstream that leans on it inherits an ungrounded foundation. This why orients every authoring/derivation act in the vault -- folder creation (grounded by a backing identity), chain and skill derivation (a skill is a chain terminus, grounded at the concept-recognition gate on a recognized source concept), identity minting (grounded by a recognized source concept when nothing established grounds the meaning), and standing-principle authoring itself (grounded by a settled authoritative why) -- and it is the reason behind the workspace's scope-or-stop, mint-first, and chain-terminus conventions, not a condition standing over them. Root: no upstream workspace principle sits above it; its content is carried from this workspace's settled, documented practice and authorized by the workspace designer."
+---
+
+# Grounded Authorship
+
+Authoring in this vault is trustworthy to the degree that new structure derives from a grounding that already stands -- an existing identity or chain, a recognized source concept, or a settled authoritative why -- rather than being originated from nothing. Where a proposed structure -- a folder, a chain, a skill, a concept, a principle -- has no such grounding, the trustworthy disposition is to let the gap stay visible rather than to invent a ground that fills it, because a structure invented to fill a gap looks the same on the surface as a genuinely grounded one yet rests on nothing. This is a standing `PRINCIPLE`: a persistent, workspace-level *why* that orients how the vault is shaped. It guides and justifies; it does not bind like a `RULE` and prescribes no procedure like a `METHOD`.
+
+## Principle Meaning
+
+Every act of authoring in this vault is best understood as an act of *derivation from a grounding that already stands*, not of origination from nothing. Structure earns its place by pointing back to an authoritative prior grounding -- an existing identity or chain, a recognized source concept, or a settled authoritative why. When that grounding is absent, fabricating the missing ground so the structure can proceed is the move this why orients against; letting the gap stay visible, so it can be settled by the proper authority before any structure rests on it, is the trustworthy one.
+
+The reason this orients the whole workspace is that grounded authorship is what keeps the vault's derivations trustworthy. A structure invented to fill a gap looks the same on the surface as one that is genuinely grounded, but it rests on nothing; downstream work that leans on it inherits an ungrounded foundation. Keeping the gap visible preserves the integrity of the graph -- what exists in the vault exists because an authoritative prior grounding, of one of these three kinds, supports it. This is a deepest reason the vault's authoring discipline exists; the more specific conventions of scope-or-stop, mint-first, and chain-terminus are the shapes this single why takes across the different kinds of authoring act, not reasons standing above it.
+
+## Applicability
+
+This why is meant to be reused: many rules, contracts, and skills across the vault may cite it as the justification behind their scope-or-stop behaviour. It orients every authoring / derivation act in the vault, and the grounding it points back to is always one of the same three kinds -- an existing identity or chain, a recognized source concept, or a settled authoritative why:
+
+- **Folder creation** -- a folder is grounded by a backing identity; the identity comes first, and a folder with no concept behind it is an ungrounded structure this why orients away from.
+- **Chain and skill derivation** -- a skill is the terminus of a derivation chain rather than a file written from memory; the concept-recognition gate grounds the derivation on a recognized source concept, and where no such grounding stands the derivation has nothing trustworthy to rest on.
+- **Identity minting** -- a new identity is grounded by a recognized source concept, warranted only when nothing already established grounds the meaning; where an existing identity already grounds it, reusing that identity is the grounded move rather than a duplicate.
+- **Standing-principle authoring itself** -- a standing principle is grounded by a settled authoritative why carried from the workspace's settled practice; where no such grounding why stands behind it, a principle would rest on nothing.
+
+## Provenance
+
+The authoritative content of this principle is carried from outside the authoring act itself: it is the workspace's own settled scope-or-stop, mint-first, and chain-terminus conventions -- recurring, documented practice of this workspace -- authorized by the workspace designer. Being *root* means no upstream workspace principle, rule, or contract sits above it; it does not mean it has no source. This principle stands as a body that many downstream justifications lean on, while it leans on nothing else within the workspace.

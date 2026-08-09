@@ -1,0 +1,77 @@
+# What the Screen Must Carry for a Decision to Be Possible — 2026-08-07
+
+This document treats **what must be on screen** and **what the visible is allowed to say**. How any
+rule resolves is not decided here.
+
+## What must be on screen for a decision to be possible
+
+**Every value the player's count needs must be visible at once, with none missing**, since a count
+interrupted to go and look is a count restarted.
+
+Nothing here may be missing:
+
+- each side's remaining life
+- the guard value currently standing on the player
+- the lingering effects on each side and each one's remaining count
+- the capacity left this turn
+- the opponent's next act and its exact value
+- how many turns away that act is
+- the available actions, each with its value and its cost
+
+Each must be shown as an exact number. A proportion alone will not do: a life bar at roughly a fifth
+does not say whether 3 or 4 remains, and a declared 4 ends the battle in one case and not the other.
+The same holds for a lingering effect's remaining count and for the turns until a prepared act lands —
+each is an input to an arithmetic, and an approximate input yields no answer rather than an
+approximate one.
+
+**A proportion may stand BESIDE the number; it may never stand INSTEAD of it.** A bar drawn alongside
+an exact life total takes nothing away from the count and adds a reading the count is slow at — how
+close this is to over, seen without arithmetic. What is forbidden is the substitution, not the bar. So
+a bar is permitted wherever the number it depicts is present and legible at the same moment, and is
+forbidden wherever it replaces one.
+
+The same permission extends to figures. A drawn character or opponent may occupy the screen at a size
+that makes it the thing being looked at, provided the values that decide the turn remain exact and
+remain visible. Nothing in the count is carried by the figure, so nothing in the count is lost by
+drawing it well.
+
+Hiding any of them does not make the problem harder — it makes the problem unavailable, and a player
+who fails then fails at an interface rather than at a judgement.
+
+The moment a value changes must be visible as a change, not only as a new reading. Life going from
+12 to 6 must show that 6 was taken; a number that has silently become 6 leaves the player unable to
+confirm whether their reading of the rules was right. Since no information rides on sound and none
+rides on animation, the visible change is the entire report of what a rule just did.
+
+What is absent must be shown too. No lingering effect present, guard standing at zero — a slot simply
+not drawn leaves absence and omission indistinguishable, and those lead to opposite plays. Zero is a
+value here rather than a reason to draw nothing.
+
+## What the visible may say and what it may not
+
+**What is shown conveys only what the rules already settled and must not introduce anything the rules
+do not say.**
+
+It may say that this action strikes, that this effect lingers, that this value is about to fall, that
+these two things are of different kinds — all of it already fact in the rules, and showing it spares
+the player from holding it in memory.
+
+It may not say an impression the rules did not settle: one opponent drawn as more dangerous than
+another whose declared values are comparable, one action rendered weightier than another that costs
+the same and does less, a low life total coloured as precarious when the arithmetic says it is safe.
+Each substitutes a feeling for a count, and there is no hidden variable the feeling could be tracking
+because there are no hidden variables.
+
+Pictures therefore carry identity and not magnitude. Telling Cut from Hold, telling one opponent from
+another, showing that a lingering effect is placed — all of that is identity, and a picture may carry
+it as fully and as largely as it likes. What a picture may not do is stand in for a quantity: no
+opponent is drawn bigger for having more life, no action rendered heavier for doing more harm, and
+a figure's condition is never legible from the figure alone.
+
+When the picture and the number disagree, the number is right and the picture is what gets fixed. The
+ordering matters at the moment of building, when it is tempting to adjust a value because its display
+looks odd; adjusting a value to suit a display is how a game stops meaning what its rules say.
+
+## Sources
+
+- This document settles the rules of this game and rests on no external source.
