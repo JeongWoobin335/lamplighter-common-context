@@ -16,13 +16,24 @@ Nothing here may be missing:
 - the capacity left this turn
 - the opponent's next act and its exact value
 - how many turns away that act is
-- the available actions, each with its value and its cost
+- the available actions, each with its value and its cost, both standing on the control itself
 
 Each must be shown as an exact number. A proportion alone will not do: a life bar at roughly a fifth
 does not say whether 3 or 4 remains, and a declared 4 ends the battle in one case and not the other.
 The same holds for a lingering effect's remaining count and for the turns until a prepared act lands —
 each is an input to an arithmetic, and an approximate input yields no answer rather than an
 approximate one.
+
+Where two of these numbers stand on the same control, **what kind each is must be readable without a
+word.** An action's value and an action's cost are both exact numbers, and they are counted against
+different things — the value against a life total, the cost against the capacity left this turn. A
+reader who takes one for the other has been given the wrong problem exactly as a misread numeral
+would, so two numerals sharing a control must differ in where they sit and in how they are drawn, by
+enough that no reading is needed to tell which is which. Both stand on the control: a value that has
+to be hovered for or opened is a value the count is interrupted to get, and an interrupted count is a
+restarted one. An action that delivers no quantity of its own shows only its cost — that is the
+absence of a value, not a value of zero, and it is why nothing is drawn in the place a value would
+have stood.
 
 **A proportion may stand BESIDE the number; it may never stand INSTEAD of it.** A bar drawn alongside
 an exact life total takes nothing away from the count and adds a reading the count is slow at — how

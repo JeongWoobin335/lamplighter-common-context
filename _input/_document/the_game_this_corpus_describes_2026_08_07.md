@@ -120,14 +120,33 @@ Numerals must be distinguishable from one another — a player misreading an 8 a
 wrong problem — and a face whose digits share widths keeps a changing number from shifting the layout
 around it.
 
+**Every word the player reads is Korean.** The opponents' names, the announcement, the marks for guard
+and for what lingers, the control that ends the turn, the cards that close a battle — all of it is
+read in Korean, and the numerals stay numerals. Only what is *played* is Korean; what is *built* is
+not. The corpus, and the names things carry inside the code, are read by whoever makes this and never
+by whoever plays it, and translating them would cost the maker without giving the player anything.
+
+This settles nothing about which face draws it, and instead makes a standing condition bite: a face is
+chosen for the letters it can actually draw, and the letters it will now be asked to draw are Hangul
+syllables rather than Latin ones. What that requires is treated where drawing letters is treated.
+
 Pictures carry identity and not magnitude: that Cut and Hold are different things, that this opponent
 is the one that wraps itself, that Rot is currently placed. No figure grows or shrinks with its life
 total, and no opponent is drawn more fearsome than its declared values are.
 
-The six actions stand as **one band of icons** along the bottom, each with its cost on it and nothing
-else — not six labelled cards. A card explains; a band is reached for. The player learns what an
-action does once and thereafter needs only to find it, so after the first battle the words are cost
-without benefit, while the row of shapes stays fast to read for as long as the game is played.
+The six actions stand as **one band of icons** along the bottom — not six labelled cards. A card
+explains; a band is reached for. The player learns what an action does once and thereafter needs only
+to find it, so after the first battle the words are cost without benefit, while the row of shapes
+stays fast to read for as long as the game is played. What expires is the **explanation**, not the
+quantities: a word is needed once, but a number that must be counted afresh every turn is needed
+every turn.
+
+So each entry carries a shape and **two numerals, and no word** — what the act delivers, and what it
+costs. Cut shows 6 and 1; Hold shows 5 and 1; Rattle delivers no quantity of its own and shows only
+its cost. The two numerals are of **different kinds**: one is counted against a life total, the other
+against the capacity left this turn, and a player who takes one for the other has been handed the
+wrong arithmetic. They are therefore told apart on the control itself — by where each sits and by how
+each is drawn — and never by a word saying which is which.
 
 The announcement is given **the width of the scene**, between the figures and the band. It is the
 single thing the player is choosing against, and its size on screen should say so — everything else
