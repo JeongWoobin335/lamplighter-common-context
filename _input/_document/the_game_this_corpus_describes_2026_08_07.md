@@ -30,7 +30,7 @@ the same brightness every turn. Removing the image would leave the rule unchange
 
 ## What actions the player has
 
-**Six, each answering a different question**, and all six must exist for each opponent to be a
+**Five, each answering a different question**, and all five must exist for each opponent to be a
 different problem.
 
 | action | brightness | what it does |
@@ -39,7 +39,6 @@ different problem.
 | **Hold** | 1 | 5 guard |
 | **Pierce** | 1 | 4 harm, not measured against guard |
 | **Rot** | 1 | places 2 harm at the end of each of three turns |
-| **Rattle** | 2 | erases the act the opponent announced, where that act is aimed at the player |
 | **Mend** | 2 | restores 5, never above where the battle began |
 
 **Brightness is 3 each turn**, so a turn holds one cost-2 and one cost-1, or three cost-1s, and never
@@ -51,35 +50,49 @@ the same brightness, so against an opponent that does not guard it is strictly w
 and against one guarding heavily enough that a Cut is swallowed whole it is the reverse, 4 landing
 against Cut's nothing. Rot delivers 6 in total across three turn-ends, so it is behind Cut in a
 battle ending within two turns and ahead in one running four or more, making it the only action whose
-worth depends on estimating how long the battle will run. Rattle does no harm at all and costs 2, so
-using it on a *strikes for 6* removes 6 at a price that would have bought 12 of Cut; against a
-*prepares — 3 turns — strikes for 14* it removes 14. Mend contributes nothing to winning and only
+worth depends on estimating how long the battle will run. Mend contributes nothing to winning and only
 postpones losing, and every turn spent on it is a turn the opponent's life did not fall.
 
-Pierce, Rot and Rattle are each plainly a loss when the situation does not fit, which is what makes
+Pierce and Rot are each plainly a loss when the situation does not fit, which is what makes
 the list a problem rather than a menu — recognising the minority of turns where they are right is
 what the player is being asked for. More actions would blur which of them each opponent asks about;
-at six the reading stays legible, at twelve several would overlap enough that pressing roughly the
+at five the reading stays legible, at twelve several would overlap enough that pressing roughly the
 right kind of thing would work.
 
-**That has to be true of all six and not of three of them.** An entry that is never plainly a loss is
+**That has to be true of all five and not of three of them.** An entry that is never plainly a loss is
 an entry that never has to be recognised, and one such entry is enough to turn the list back into a
 menu: it can be reached for on any turn without reading anything, and every turn it is reached for is
 a turn some other entry was not needed on.
 
+#### Superseded clause — the count and the membership
+
+The opening sentence of this section once read:
+
+> **Six, each answering a different question**, and all six must exist for each opponent to be a
+> different problem.
+
+and the six were Cut, Hold, Pierce, Rot, **Rattle** and Mend. The **count** and the **membership**
+lost force on **2026-08-10**, defeated by the operator's decision to remove Rattle from the game
+entirely — "흔들기가 문제면 흔들기를 지우면 되잖아요". What still stands is *each answering a
+different question*, and everything this document says about the other five. The full record — the
+spans, the division and its basis, the locations, the retained set, and the checks with their
+outcomes — is at
+[`_artifact/20260810_action_set_count_supersession_record.md`](../../_artifact/20260810_action_set_count_supersession_record.md).
+Quoting the fallen clause above is not asserting it.
+
 ### What a capacity buys, and what a condition discounts
 
-The prices above are not six separate decisions and the table can be read back. **One capacity buys
+The prices above are not five separate decisions and the table can be read back. **One capacity buys
 an act that reduces the opponent's life. Two buys an act that does not. A condition on when the act
 may be taken at all buys the discount back.** Cut and Rot cost 1 and both reduce the opponent's life,
 Rot later rather than now; their magnitudes and their conditions differ, which is what makes them
-different questions, but the purchase is of the same kind and so is its price. Rattle costs 2 and does
+different questions, but the purchase is of the same kind and so is its price. Mend costs 2 and does
 no harm at all. Hold does no harm either and yet costs 1, and what pays for that discount is the
 condition it bears: it is worth its cost only on a turn whose blow is already announced and buys
 nothing on any other.
 
-Four of the six sit exactly where that law puts them. **Two do not, and neither misfit is cosmetic —
-each of them is why one of the three opponents cannot ask its question.**
+Three of the five sit exactly where that law puts them. **Two did not, and neither misfit was
+cosmetic — each of them was why one of the three opponents could not ask its question.**
 
 **Mend is the first. It neither harms nor
 advances winning — this document says so in the same breath it introduces it — and it bears no
@@ -95,13 +108,14 @@ arrangement of that opponent repairs this: its order, its values and how much it
 outside the comparison, because the comparison is between two of the player's own entries and holds
 whatever is standing opposite. Correcting the opponent is the first repair and it cannot reach here.
 
-**So Mend costs 2** — which is what the reading of the other five already said an act that neither
+**So Mend costs 2** — which is what the reading of the others already said an act that neither
 harms nor advances and bears no condition must cost. Nothing else about it changes: it still restores
 5, still cannot carry a life total above where the battle began, and still wins nothing. What changes
 is that a capacity spent guarding an announced blow now buys twice what a capacity spent restoring
 buys, the condition is worth bearing, and Hold has turns on which it is the answer. And because a
-turn never holds two acts of cost 2, restoring now competes with piercing and with erasing instead of
-riding along beside them.
+turn never holds two acts of cost 2, restoring competes for the whole of a turn's brightness against
+three acts of cost 1 instead of riding along beside them. (When this was written the set still held a
+second act of cost 2; it no longer does, and Mend is now the only purchase a turn cannot make twice.)
 
 **Pierce is the second, and its misfit is the reason the third opponent cannot ask its question.**
 Pierce reduces the opponent's life, so by the law it costs 1, and it is priced at 2. The paragraph
@@ -134,11 +148,36 @@ guard it is still plainly a loss — one capacity for 4 against one capacity for
 the only act of the three that is not measured against guard. What changes is that against a guard
 large enough to swallow a Cut, going around it is now a purchase a turn can actually make.
 
-Both of these are corrections of one of the six, which the neighbouring document permits only as a
-second resort and only under the obligations it states there. The first resort was tried and is
+Both of these are corrections of one of the actions, which the neighbouring document permits only as
+a second resort and only under the obligations it states there. The first resort was tried and is
 recorded as exhausted in both cases, by walking and not by argument: for Mend the defect is a
 domination between two of the player's own actions and no opponent stands inside it; for Pierce the
 first repair was swept across the opponent's whole reachable range and came back empty.
+
+### Mend answers no question, and this document has to say so
+
+Mend's price was corrected and its price was not its whole trouble. Walked against the five, over
+504 configurations of the winding-up opponent — every life total, every strike, every prepared blow
+and both lengths of wind-up in the range that opponent can reach — **not one came back both solvable
+and forcing Mend.** The reason is not a margin either, and it is the same shape as the reason the
+erasing action had to go.
+
+Harm arrives on an announced turn and never on any other. Hold is available on that turn, absorbs 5
+for 1 capacity, and may be taken three times in one turn for 15. Mend restores 5 for 2 capacity and
+cannot carry a life total above where the battle began, so it can only give back damage already
+taken. Whatever a capacity spent restoring is worth against a coming blow, the same capacity spent
+guarding on the turn that blow lands is worth twice it — and the turn the blow lands on is always
+known in advance, because the opponent says so. **So there is no situation in which restoring is the
+answer and guarding is not**, which is exactly the sentence written about Mend-and-Hold before
+Mend's price was corrected, holding now in the other direction.
+
+This is stated rather than repaired. The consequence is that the five are not five questions: Cut is
+the baseline and answers none, and **Mend answers none either.** By this section's own standing
+clause — every entry must sometimes be plainly a loss, and an entry that is never plainly a loss is
+never recognised — Mend passes, because it is plainly a loss on nearly every turn. By *each answering
+a different question*, it fails, and the failure is recorded here as a defect of the set rather than
+dissolved by deleting a second action unasked. Three actions carry the three questions: Hold, Pierce
+and Rot.
 
 ## What the opponents are
 
@@ -148,16 +187,33 @@ what order.
 
 **The one that repeats** walks a short order over and over, so what comes when is visible after one
 lap, and it asks when Hold is a gain: the pattern is knowable exactly, so the answer is knowable
-exactly, and a player who guards on the right turns spends nothing on the wrong ones.
+exactly, and a player who guards on the right turns spends nothing on the wrong ones. Its order is
+uneven on purpose — a small blow, a middling one, and one large enough to end the battle if it is
+met bare — because an order that struck the same amount every turn would make guarding right on
+every turn, and *when* would not be a question.
 
-**The one that winds up** prepares something large across three turns and does nothing else while it
-prepares, and it asks when Rattle is used — erasing on the first preparing turn gives up two turns of
-safety that were free, while erasing on the third requires holding 2 brightness at that exact turn
-against the pull of striking.
+**The one that winds up** prepares something large and does nothing else while it prepares, and it
+asks **how a prepared blow is survived**: the turns of the wind-up are free of any harm, so guard
+raised on them absorbs nothing and is gone by the boundary, and the whole of a turn's brightness has
+to be held back to the exact turn the blow lands on, against the pull of striking. This is Hold
+again, and it is a different question about it from the first opponent's. That one asks *which*
+turns to guard on out of many; this one asks whether a single turn is worth giving over to guarding
+entirely, and it is answered on a turn that can be counted to in advance.
+
+That the same act carries two of the three questions is a cost of removing the erasing action and it
+is written down rather than hidden. The question this opponent used to ask was *when the erasing
+action is used*, and with that action gone the question went with it. Nothing else in the set could
+take its place: Cut is the baseline, Mend answers nothing (above), and Pierce and Rot are the third
+opponent's. Two openly different questions about one act is the honest arrangement available; three
+questions about three acts is not, and pretending otherwise would mean naming an act the walking says
+no opponent can force.
 
 **The one that wraps itself** places guard on itself as it fights, so Cut lands poorly and sometimes
 not at all, and it asks which of Pierce and Rot is right — an answer that depends on how often it
-guards, which its order shows.
+guards, which its order shows. Its guard has to be deep enough that a whole turn of cutting is eaten
+by it, and its blows heavy enough that the turns it does not guard on cannot simply be waited out —
+otherwise cutting on the open turns and guarding on the closed ones wins without either act, which is
+what the walking found at every shallower setting.
 
 All three walk their order and do not change it based on what the player did, which is what makes
 each a fixed problem with a fixed answer rather than a contest that adapts.
@@ -166,7 +222,7 @@ each a fixed problem with a fixed answer rather than a contest that adapts.
 
 **It is passing through three contests in sequence and that is the end of it**, with no branching and
 no route to choose. The order is always the same — the one that repeats, then the one that winds up,
-then the one that wraps itself — arranged so that the number of the six actions being asked about
+then the one that wraps itself — arranged so that the number of the five actions being asked about
 grows, and each contest teaches what the next will need.
 
 Nothing carries between contests: life begins full each time, whatever was placed is gone, nothing is
@@ -265,7 +321,7 @@ Pictures carry identity and not magnitude: that Cut and Hold are different thing
 is the one that wraps itself, that Rot is currently placed. No figure grows or shrinks with its life
 total, and no opponent is drawn more fearsome than its declared values are.
 
-The six actions stand as **one band of icons** along the bottom — not six labelled cards. A card
+The five actions stand as **one band of icons** along the bottom — not five labelled cards. A card
 explains; a band is reached for. The player learns what an action does once and thereafter needs only
 to find it, so after the first battle the words are cost without benefit, while the row of shapes
 stays fast to read for as long as the game is played. What expires is the **explanation**, not the
@@ -273,14 +329,15 @@ quantities: a word is needed once, but a number that must be counted afresh ever
 every turn.
 
 So each entry carries a shape and **two numerals, and no word** — what the act delivers, and what it
-costs. Cut shows 6 and 1; Hold shows 5 and 1; Rattle delivers no quantity of its own and shows only
-its cost. The two numerals are of **different kinds**: one is counted against a life total, the other
+costs. Cut shows 6 and 1; Hold shows 5 and 1. An act delivering no quantity of its own would show
+only its cost; the set no longer holds one, and the place kept for a delivered quantity stays a place
+rather than becoming a zero. The two numerals are of **different kinds**: one is counted against a life total, the other
 against the capacity left this turn, and a player who takes one for the other has been handed the
 wrong arithmetic. They are therefore told apart on the control itself — by where each sits and by how
 each is drawn — and never by a word saying which is which.
 
 That leaves a debt, and it has been standing unpaid. An explanation that expires must first have been
-given, and the band gives none — six shapes and two bare numerals say nothing about what any of them
+given, and the band gives none — five shapes and two bare numerals say nothing about what any of them
 does. If nothing else explains, the first battle is not learned but guessed at, and the claim that the
 words are cost without benefit after it is a claim about a lesson nobody taught.
 
@@ -294,8 +351,7 @@ the count needs. It is what makes the values mean anything the first time.
 What it says is exactly what the band cannot. Each action by name, in words, and what it does — that
 Cut takes life, that Hold's guard stands only against a blow already announced and is gone whether it
 was met or not, that Pierce is not measured against guard, that Rot delivers at the end of each of
-several turns rather than now, that Rattle removes what was announced instead of doing harm, that Mend
-restores and wins nothing. And it says what the two numerals on an entry are: which place carries what
+several turns rather than now, that Mend restores and wins nothing. And it says what the two numerals on an entry are: which place carries what
 the act delivers and which carries what it costs, since a convention held by position and drawing is
 one nobody is born knowing, and a player who was never told which corner is which has been handed the
 wrong arithmetic just as surely as if the two had been drawn alike.

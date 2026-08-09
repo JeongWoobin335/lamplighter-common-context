@@ -18,13 +18,13 @@ sequenceNextIdentity: "none — outside the Stage-3 OrderedIdentityChain"
 
 ## What it IS
 
-**Action band** is the form the six choosable actions take on screen: **one row of icon-only controls along the bottom, each carrying a shape, its numerals and no word** — a band, not six labelled cards.
+**Action band** is the form the five choosable actions take on screen: **one row of icon-only controls along the bottom, each carrying a shape, its numerals and no word** — a band, not five labelled cards.
 
 Its identity is a **form settled by the durability of what a mark gives the player**. A word explains, and an explanation is needed once; a shape locates, and locating is needed at every choice for as long as the game is played. So the surface keeps the marks that never stop being needed — the shape that says *which action this is*, and the numerals that must be counted afresh every turn, one against a life total and one against the turn's capacity — and drops the one whose work finishes after the first battle.
 
 Three clauses, and the third is the ground the other two rest on:
 
-- **One band, not six cards.** The six read as a single row reached for, not as six panels read. "A card explains; a band is reached for."
+- **One band, not five cards.** The five read as a single row reached for, not as five panels read. "A card explains; a band is reached for."
 - **A shape and its numerals per entry, and no word.** An identifying shape, a numeral for what the act delivers and a numeral for what it costs; an entry whose act delivers no quantity of its own carries the shape and the cost alone. No word stands on a control.
 - **The expiry of explanation.** The player learns what an action does once and thereafter needs only to find it, so after the first battle the words are cost without benefit, while the row of shapes stays fast to read for as long as the game is played.
 
@@ -34,9 +34,11 @@ The second clause above once read:
 
 > **Two marks per entry.** An identifying shape and a cost numeral. Nothing else stands on a control.
 
-It lost force on **2026-08-09**, defeated by an amendment to the corpus paragraph this identity cites as its own source — [the_game_this_corpus_describes_2026_08_07.md · § What this game looks like](../_input/_document/the_game_this_corpus_describes_2026_08_07.md), which now reads:
+It lost force on **2026-08-09**, defeated by an amendment to the corpus paragraph this identity cites as its own source — [the_game_this_corpus_describes_2026_08_07.md · § What this game looks like](../_input/_document/the_game_this_corpus_describes_2026_08_07.md), which on that date read:
 
 > So each entry carries a shape and **two numerals, and no word** — what the act delivers, and what it costs. Cut shows 6 and 1; Hold shows 5 and 1; Rattle delivers no quantity of its own and shows only its cost.
+
+(The defeater's own last sentence has since gone, with the action it named, in the 2026-08-10 supersession of the count and the membership. The defeat it worked stands; only its illustration is dated. This paragraph is a record of a past state of the source and is not a claim about the source now.)
 
 What fell is the **count** and the **exclusivity**. What stands, and stood before the amendment, is the identifying shape, the cost numeral, and the refusal of the word — "and no word" is the defeater's own retention of it. The first and third clauses were not touched by the amendment and are unchanged.
 
@@ -44,7 +46,7 @@ The full record — the spans, the division and its basis, the locations re-deri
 
 ## What it is NOT
 
-- Not the actions themselves. What the six do, what they cost and when each is right are settled elsewhere; this is the surface they are chosen from.
+- Not the actions themselves. What the five do, what they cost and when each is right are settled elsewhere; this is the surface they are chosen from.
 - Not the announcement. The announcement is given the width of the scene, between the figures and this band. The band is what the player chooses *with*; the announcement is what they choose *against*.
 - Not the rule that pictures carry identity and not magnitude. That rule licenses the icon; it does not say the label must go. This adds a claim about *time* — that an explanation's usefulness expires and a locator's does not.
 - Not a requirement about which values must be on screen. Completeness of the count is a separate matter. The cost numerals belong to it, but this is a form decision, not a sufficiency requirement.

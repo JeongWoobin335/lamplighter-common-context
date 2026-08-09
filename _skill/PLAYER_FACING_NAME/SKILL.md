@@ -66,7 +66,7 @@ the honest record that nobody read it.
 5. **Write the play-side word for the play side, and record `resemblance: evidence in neither
    direction` as a constant.** It is a constant precisely because it is not computed: composing and
    compressing can yield the same string, so the string cannot say which happened. A row is therefore
-   never passed for differing from its clause and never failed for coinciding with it. The six
+   never passed for differing from its clause and never failed for coinciding with it. The five
    single-word actions are the coinciding case, and coinciding does not settle them.
 
 6. **Before each check, write down the shape that would make it come back `no`.** Beside each row and

@@ -16,7 +16,7 @@
    clause; producing the play-side word is not an operation performed *on* it.
 3. **Write the play-side designation for the play side.** A word that identifies without explaining,
    composed for whoever meets it, not obtained by compressing the clause. Coincidence with the corpus's
-   own designation is permitted and is not a fault — the six single-word actions are exactly that case —
+   own designation is permitted and is not a fault — the five single-word actions are exactly that case —
    so a row is never required to differ, and never passed for differing.
 4. **Hold the referent fixed across the crossing.** The word written into the slot must designate the
    same thing the build-side clause designates. What the release frees is the wording; it does not free
@@ -83,7 +83,7 @@ and states them so the knowledge step does not mistake the silence for room.
   syllable or part-of-speech requirement is introduced by any step above.
 - **What the names actually are.** No play-side word for any referent is supplied here. Steps 3 and 5 fix
   the **form** whatever fills a slot must take and the reading it must survive; they do not fill a slot,
-  and the six actions' passing verdict is a verdict on form, not a record that their play-side names have
+  and the five actions' passing verdict is a verdict on form, not a record that their play-side names have
   been written.
 - **Whether the other player-facing strings are designations at all.** They are rostered as unsettled by
   step 1 and left that way; step 1 does not adjudicate them in either direction.

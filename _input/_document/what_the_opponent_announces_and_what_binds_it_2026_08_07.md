@@ -1,8 +1,8 @@
 # What the Opponent Tells You in Advance and How Far That Promise Holds — 2026-08-07
 
-This document treats **the opponent declaring what it will do next** and **the cases in which that
-declaration does not come to pass**. How much the opponent can take, and how any of it is drawn, are
-not decided here.
+This document treats **the opponent declaring what it will do next** and **how far that declaration
+binds** — which, as of 2026-08-10, is completely: there are no longer any cases in which it does not
+come to pass. How much the opponent can take, and how any of it is drawn, are not decided here.
 
 ## How the opponent's next act is announced
 
@@ -16,53 +16,60 @@ category cannot be subtracted from a life total.
 
 Worked through, three announcement shapes: *strikes for 6 next turn* is read and answered on the
 turn it arrives; *raises 4 guard on itself next turn* changes which of the player's actions is worth
-its cost that turn but takes nothing; *prepares — 3 turns — strikes for 14* fixes a number and a
-deadline at once, and the two intervening turns are free of any other act from that opponent.
+its cost that turn but takes nothing; *prepares — 2 turns — strikes for 14* fixes a number and a
+deadline at once, and the intervening turn is free of any other act from that opponent.
 
 While preparing a multi-turn act the opponent does nothing else — it does not strike lightly in the
-meantime and it does not guard — and the remaining count is visible decreasing each turn: 3, then 2,
-then 1, then the act. Those turns are the interval the player is given, and they can be spent
-building toward the blow, spent striking and accepting it, or spent removing it.
+meantime and it does not guard — and the remaining count is visible decreasing each turn: 2, then 1,
+then the act. Those turns are the interval the player is given, and they can be spent building toward
+the blow or spent striking and accepting it. They cannot be spent removing it, and they cannot be
+spent guarding against it either: guard raised on a turn nothing arrives on has met nothing by the
+boundary and is gone. **The only turn on which the blow can be guarded against is the turn it
+lands**, which is what makes the interval a countdown to one decision rather than a stock of free
+turns.
 
-## When an announced act is not performed
+How long the wind-up runs is not fixed here beyond its being more than one turn. A wind-up of two
+turns and a wind-up of three make the same shape of demand; which a given opponent walks is that
+opponent's value, correctable as the neighbouring document's first repair, and one was corrected on
+2026-08-10 from three turns to two.
 
-**The announcement is honoured, but an action exists that erases it.** If the player uses that
-action, the announced act is cancelled and the opponent does nothing that turn.
+## An announced act is always performed, and nothing takes it away
 
-A cancelled act is gone: not retried, not deferred, not pushed back a turn. The opponent announces
-the next item in its order exactly as if the cancelled one had been performed. Because it is gone
-rather than delayed, cancelling subtracts permanently from what the opponent will ever do.
+**What is announced is performed. There is no exception, and there is no action that erases one.**
 
-Worked through against a wind-up of *prepares — 3 turns — strikes for 14*: cancelling on the first
-preparing turn removes the 14 and gives up two turns of safety the player would have had for free.
-Cancelling on the third removes the same 14 while having taken nothing during the wind-up, but
-requires holding 2 capacity at that exact turn, which competes with striking. Cancelling a plain
-*strikes for 6* costs the same 2 capacity to remove 6, which is less than the 6 harm a 1-cost strike
-would have dealt in the same turn — so cancelling small is a loss, and recognising which acts are
-worth the price is the judgement being asked.
+There used to be. This document once said "the announcement is honoured, but an action exists that
+erases it", priced that erasure at two capacity, worked its judgement through against a wind-up, and
+then — after the walking — narrowed what it could reach to acts aimed at the player. All of that is
+gone, and it is worth saying exactly what took it out rather than leaving a shorter document behind.
 
-A preparation cancelled midway vanishes whole regardless of how many turns had been spent on it; the
-count does not reset and resume.
+The neighbouring document records three clauses of this corpus as jointly unsatisfiable: that the
+opponent declares **one** act each turn and always performs it; that an action exists which erases
+the announced act outright, at a price that does not depend on what was announced; and that no
+winning ordering may avoid a battle's named act. Any two can be kept. **The second is the one given
+up.** Two capacity bought the whole of an opponent's output for a turn, every turn, whatever it was
+— the same two for a strike of 4 and for a prepared blow of 50 — and the third capacity kept cutting,
+so the player could not be killed and no opponent could force anything. Narrowing the erasure's reach
+did not touch that; the reach was the wrong dimension, and the walking said so across 8,240
+configurations.
 
-**What erasure reaches is an act the opponent would perform upon the player, and nothing else.** The
-paragraph above prices erasure and the price is stated wholly in harm: what the erasure removes,
-against what the same capacity would have dealt in the same turn. An act the opponent performs upon
-*itself* — raising its own guard — removes no harm from the player when it is erased, so the
-comparison that decides whether an erasure was worth its cost has no terms in which to be made. The
-judgement the erasing action exists to ask cannot be asked about it.
+Removing the action rather than repricing it is the honest form of that decision. A price is a
+number, and this corpus forbids correcting a battle by moving a number until it comes out right; what
+was wrong here was not the number but that an act existed which answered every announcement at one
+price. **So the act does not exist.**
 
-Left within reach, the consequence is worse than an unpriced purchase. An opponent whose whole
-difficulty is that it wraps itself in guard would be undone by two capacity: erase the guard as it is
-announced and the opponent that is hard to cut is cut exactly as easily as one that never guards,
-which is the same collapse the neighbouring document describes when a self-raised guard is given no
-turn to stand in. An opponent's axis of difficulty is not an axis if one action deletes it, and the
-action that deletes it is then not answering a question but replacing three questions with one.
+What this costs is written where it falls rather than absorbed. The opponent built around a wind-up
+loses the question it was built to ask, and takes a second question about Hold instead. One rule of
+the turn order — that lingering effects act after the opponent, "so that an opponent felled by one
+still performs the act it announced" — was justified partly by not wanting a second way to cancel;
+its justification is now shorter and the rule is unchanged, because the placement was right for its
+own reason as well. And a meaning this vault declared for erasure now stands with nothing in the game
+to instantiate it, which is a fact about the vault and is recorded there.
 
-So a self-directed announcement is announced like any other and honoured like any other, and the
-erasing action does not reach it. Spent against one, the erasing action removes nothing and the
-capacity is gone — which is the same honest loss as cancelling small, and it is told to the player
-where the actions are explained rather than discovered by having paid for it. Nothing else about
-erasure changes: a strike is reached, and a preparation is reached at any point in its count.
+**The player is therefore never given a way to stop what was announced.** They are given the
+announcement in advance and a turn in which to be ready for it, and readiness is the whole of what
+they can do: guard raised on the turn it lands, life restored before it, or the battle ended before
+it arrives. That is a narrower game than one with an erasure in it and it is a game whose opponents
+can put a question.
 
 ## What the opponent uses to choose its next act
 
@@ -74,8 +81,9 @@ would collapse to reading one turn.
 Opponents differ by their orders rather than by life totals or harm sizes. An order that strikes hard
 early and then falls quiet makes surviving the opening the problem. An order that grows heavier makes
 finishing early the problem. An order that watches, prepares, and arrives all at once makes timing a
-single interruption the problem. The same six actions meet three different problems, which is what
-makes six enough.
+single interruption the problem. The same five actions meet three different problems, which is what
+makes five enough — and of the five, three carry those problems while Cut is the baseline they are
+judged against and Mend carries none, which the neighbouring document records rather than hides.
 
 When an order completes a lap it walks the same order again, unchanged. A second lap that hit harder
 would make drawing a battle out unconditionally worse and would remove the option of winning slowly

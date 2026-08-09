@@ -15,7 +15,7 @@
    a whole.
 4. **Place every displayed value in exactly one region, and in the region of its own owner.** Each
    side's life, guard and lingering counts to that side's corner; the capacity to the player's side;
-   the announcement to the full-width band; the six actions with their costs to the bottom band. A
+   the announcement to the full-width band; the five actions with their costs to the bottom band. A
    value whose region belongs to the other side, or to nobody, is misplaced even if it is legible.
 5. **Refuse the panel.** No border may separate one side's readout from the ground. A bordered box
    per side is the exact failure this task exists to catch, and it is caught by looking for the

@@ -44,6 +44,63 @@ arithmetic needs being unavailable at the moment the arithmetic runs, and none o
 would be forbidden is the reverse — a convention nobody was ever told, which leaves the numbers present
 and the arithmetic still unavailable.
 
+## What a mark must be able to say about itself, where it stands
+
+The section above sends the meaning of a convention somewhere else, and it was right about where an
+explanation lives and wrong about what a mark on the play surface owes. Both can be true at once, and
+this document had been treating them as one thing.
+
+Here is the case it got wrong, and it is not hypothetical. A reader with the game in front of them
+looks at *strikes — 4*, at a row of entries marked 6, 5, 4, 2 and 5 over 1, 1, 1, 1 and 2, and at
+*rot 2 × 1* beside a figure, and cannot say what any of it means. Every value the count needs is
+present and exact; the screen satisfies the list above completely. What is missing is not a value.
+It is that **no mark on this screen can be asked what it is.** The place that explains was entered
+once, before the first contest, and a player who did not enter it, or entered it and did not retain
+it, is left with a screen of correct numbers and no way into them. An explanation given once and
+recoverable nowhere is an explanation the screen is relying on the player's memory to have kept.
+
+So: **every mark the player chooses against — the announcement, each numeral standing on an entry,
+and each mark standing on a combatant — must be able to say what it is, on the surface it stands on,
+at the moment the player asks it, without that surface being left.** Asking must cost nothing: no
+capacity, no turn, no position given up, and nothing about the battle may change because the question
+was put.
+
+And the saying must be **absent until it is asked for**. That is not tidiness; it is the whole of
+what keeps this compatible with the reason the band carries no words. The cost the band exists to
+avoid is a *permanent* one — a sentence parked beside a control is read at every choice for as long
+as the game is played, and after the first battle it is cost without benefit. A saying that is not
+there until it is summoned, and is gone when it is released, is paid for only on the choices where it
+was wanted, which is the minority of choices the explanation is needed at. A screen that keeps the
+sayings standing has put the labelled cards back; a screen that keeps them nowhere has left the
+numbers unreadable. Neither of those is what this settles.
+
+Three things this does not do, and each would be easy to read it as doing.
+
+It does not move a **value** behind an asking. The prohibition below stands unweakened: every value
+the count consumes is present and legible without being hovered for, opened, or waited on. What may
+be summoned is what a mark *means*, never what it *reads*.
+
+It does not replace the place where the acts are explained. That place is entered before the first
+choice and is where the acts are named and told at length; this is a mark saying what it is where it
+stands, in as few words as that takes. One is a lesson and the other is a label that is not there
+when it is not wanted, and having either is not having the other. In particular, a mark whose reading
+is exact and whose meaning is not recoverable — a lingering effect shown as its per-turn value with
+no way on the screen to learn how many turns it has left to run, or a cost numeral indistinguishable
+in meaning from the value beside it — is a mark that is accurate and misleading at the same moment,
+and accuracy does not excuse it.
+
+It does not settle the affordance. Pointing at the mark, holding it, pressing it, a caption that
+follows the pointer, a line that fills at the foot of the scene — what is required is that the asking
+be available on the play surface, be free, and leave no residue. Which gesture carries it is not
+settled here, and no build may be failed for choosing one of them. What *is* settled is that the
+asking may not be reachable by only one kind of hand: a build whose only way of asking is a gesture
+some readers do not have has made the saying unavailable to them, which is the state this section
+exists to end rather than to relocate.
+
+**A mark that cannot say what it is has not been shown to the player. It has been shown at them.**
+
+## What may stand beside a number
+
 **A proportion may stand BESIDE the number; it may never stand INSTEAD of it.** A bar drawn alongside
 an exact life total takes nothing away from the count and adds a reading the count is slow at — how
 close this is to over, seen without arithmetic. What is forbidden is the substitution, not the bar. So

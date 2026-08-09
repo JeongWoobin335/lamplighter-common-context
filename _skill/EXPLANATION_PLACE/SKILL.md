@@ -1,6 +1,6 @@
 ---
 name: EXPLANATION_PLACE
-description: Build and check the one place, apart from the surface a turn is played on, whose whole work is to tell the player in words what that surface refuses to say - the six acts named AND explained, and the numeral convention stated - entered before the first choice, reachable from the band after it, costing nothing, and holding no value the count consumes. Open the place as a record entry before a single word attaches to it; import the play-surface region set and the counted-value list as closures this chain reads and never writes; write six act rows with name and does in separate fields plus an off-chain does_source; write the convention as the words actually standing there; write the five lifecycle clauses on one line. Then run seven checks, each with its failing shape written down before it is run - E1 a place at all, not merely words that landed somewhere; E2 the six named and told, never six names; E3 the convention stated, judged with the controls out of view because recoverable is not told; E4 no owed sentence printed on the play surface, walked region by region; E5 no counted value standing among the explanations, presence being the hazard and not incorrectness; L the five lifecycle clauses scored as one refusal; D the defeater, run against the play surface's carriers and never against a player's cleverness. Use when an explaining, tutorial, help, rules, how-to-play or onboarding surface is being built or inspected, when the action band has been reduced to icons and costs and someone asks where the player learns what the icons mean, when someone proposes labelling the band or a control to end a confusion, or when a build passes every play-surface inspection and the arithmetic is still unavailable. Reports a defect at E3, E4 or L and stops rather than repairing it by arguing recoverability, by moving the sentence onto the band, or by trading one lifecycle clause; carries E4 and E5 as unrun rather than guessing when their closure did not arrive; and describes without scoring the four things the corpus states too little about, so no build may be failed on them. Does not decide what any act does or costs, does not place the band, the figures, the announcement or the readouts, does not own the screen-sufficiency rule, and never asks whether the telling was taken up.
+description: Build and check the one place, apart from the surface a turn is played on, whose whole work is to tell the player in words what that surface refuses to say - the five acts named AND explained, and the numeral convention stated - entered before the first choice, reachable from the band after it, costing nothing, and holding no value the count consumes. Open the place as a record entry before a single word attaches to it; import the play-surface region set and the counted-value list as closures this chain reads and never writes; write five act rows with name and does in separate fields plus an off-chain does_source; write the convention as the words actually standing there; write the five lifecycle clauses on one line. Then run seven checks, each with its failing shape written down before it is run - E1 a place at all, not merely words that landed somewhere; E2 the five named and told, never five names; E3 the convention stated, judged with the controls out of view because recoverable is not told; E4 no owed sentence printed on the play surface, walked region by region; E5 no counted value standing among the explanations, presence being the hazard and not incorrectness; L the five lifecycle clauses scored as one refusal; D the defeater, run against the play surface's carriers and never against a player's cleverness. Use when an explaining, tutorial, help, rules, how-to-play or onboarding surface is being built or inspected, when the action band has been reduced to icons and costs and someone asks where the player learns what the icons mean, when someone proposes labelling the band or a control to end a confusion, or when a build passes every play-surface inspection and the arithmetic is still unavailable. Reports a defect at E3, E4 or L and stops rather than repairing it by arguing recoverability, by moving the sentence onto the band, or by trading one lifecycle clause; carries E4 and E5 as unrun rather than guessing when their closure did not arrive; and describes without scoring the four things the corpus states too little about, so no build may be failed on them. Does not decide what any act does or costs, does not place the band, the figures, the announcement or the readouts, does not own the screen-sufficiency rule, and never asks whether the telling was taken up.
 ---
 
 # Explanation place
@@ -54,7 +54,7 @@ property of a drawing; being told is an event that either happened or did not.
    `unrun`. See *Honest states*.
 
 3. **Write one line per act, with the two obligations in separate fields**:
-   `act, position, name, does, does_source`. Six rows - Cut, Hold, Pierce, Rot, Rattle, Mend - their
+   `act, position, name, does, does_source`. Five rows - Cut, Hold, Pierce, Rot, Mend - their
    positions and identities arriving already fixed from the band inventory. `does_source` names the
    rule or quantity identity **off this chain** that settled the behaviour; nothing here decides what
    an act does, it only says it. Naming and explaining are separable performances and the record must
@@ -89,8 +89,8 @@ property of a drawing; being told is an event that either happened or did not.
    no even though nothing is missing. A place opened first and still empty **passes E1 and fails E2**.
    The two failures must be able to come apart, and E1 is the check that keeps them apart.
 
-8. **E2 - the six named but not explained.** For each of the six rows, `name` and `does` must both be
-   non-empty and `does_source` must name an off-chain owner. *Failing shape:* six names and no
+8. **E2 - the five named but not explained.** For each of the five rows, `name` and `does` must both be
+   non-empty and `does_source` must name an off-chain owner. *Failing shape:* five names and no
    sayings - a list that looks like a discharge and is not one.
 
 9. **E3 - the convention never stated.** The only admissible evidence is `text` from step 4. Run this
@@ -120,7 +120,7 @@ property of a drawing; being told is an event that either happened or did not.
     battle in progress "only once". Each moves the event back inside the turn - the same failure under
     five descriptions.
 
-13. **D - the defeater, run against the carriers and never against a player.** Ask whether the six
+13. **D - the defeater, run against the carriers and never against a player.** Ask whether the five
     acts and the numeral convention can in fact be learned from the play surface alone, and answer from
     what that surface's carriers deliver: the marks admitted on a control, the two addresses, the two
     renderings. Never from how quickly some player worked it out - a defeater decidable by cleverness
@@ -200,7 +200,7 @@ a stage further from the source. A builder is free on all four; a checker is sil
 
 ## Boundary
 
-Not what the six acts do or cost - those arrive from the rule and quantity identities and are named in
+Not what the five acts do or cost - those arrive from the rule and quantity identities and are named in
 `does_source`, never decided here. Not the layout of the band, the figures, the announcement or the
 readouts. Not `NUMERAL_KIND_DISCRIMINATION`, which fixes that the convention *can* be discriminated from
 placement and rendering; this owns that it was **taught**, and that identity's "never by a word"

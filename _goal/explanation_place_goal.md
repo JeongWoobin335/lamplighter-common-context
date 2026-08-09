@@ -6,7 +6,7 @@
 
 Two aims that only work together:
 
-- **The telling actually happens.** Somewhere in the build, in words, each of the six acts is named
+- **The telling actually happens.** Somewhere in the build, in words, each of the five acts is named
   and said what it does, and the numeral convention is stated — which place on an entry carries what
   the act delivers and which carries what it costs. The identity's ground is a debt the corpus owes
   in its own voice: the band was reduced to shapes and bare numerals on the claim that an
@@ -25,10 +25,10 @@ Together they aim at a build in which **the player arrives at the first choice a
 every choice after it costs no reading — the debt the band's reduction incurred is paid in full
 without re-incurring the very cost that reduction existed to avoid.
 
-The second aim is what makes the first testable. "The player understands the six acts" is a
+The second aim is what makes the first testable. "The player understands the five acts" is a
 description of somebody's head. Once the telling is required to stand in a place with fixed
 separation, fixed reach and a fixed lifecycle, the failure has a shape you can look for — no such
-place at all; the six named but not explained; the convention never stated; the words printed on the
+place at all; the five named but not explained; the convention never stated; the words printed on the
 play surface; a counted value parked among them — and the identity's question has an inspectable
 answer that is allowed to come back **no**.
 
@@ -62,7 +62,7 @@ The goal owns **the telling and not the told**. It may not widen into:
   section, and not this goal's business.
 
 Nor may it narrow into taste or usability preference. The aim is mechanical and enumerable, and it is
-refutable: if the six acts and the numeral convention can in fact be learned from the play surface
+refutable: if the five acts and the numeral convention can in fact be learned from the play surface
 alone, the debt was never incurred and this goal is wrong.
 
 ## What this goal does not aim at, because the corpus states too little
@@ -81,7 +81,7 @@ and this goal therefore aims at nothing:
    entry happens before the first choice. Whether a build may let the player decline or skip it is
    unstated and is not decided here.
 4. **Whether the two content obligations are a floor or the whole list.** Exactly two are aimed at —
-   the six acts explained, and the numeral convention — under the one exclusion. Whether the place may
+   the five acts explained, and the numeral convention — under the one exclusion. Whether the place may
    additionally explain the opponents, the win condition or the capacity rule is neither aimed at nor
    ruled out.
 

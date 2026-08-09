@@ -22,7 +22,7 @@
    call: it fixes the state of the check that reads it, which then stands `unrun` — see the Note.
 
 3. **Write one line per act, with the two obligations in separate fields**:
-   `act, position, name, does, does_source`. Six rows, the entries arriving already fixed from the
+   `act, position, name, does, does_source`. Five rows, the entries arriving already fixed from the
    band inventory. `does_source` names the rule or quantity identity **off this chain** that settled
    the behaviour; nothing here decides what an act does, it only says it. Naming and explaining are
    separable performances, and the record must be able to show one standing without the other — so a
@@ -56,8 +56,8 @@
    and still empty passes E1 and fails E2. The two failures must be able to come apart, and this
    check is the one that keeps them apart.
 
-8. **Check E2 — the six named but not explained.** For each of the six rows, `name` and `does` must
-   both be non-empty and `does_source` must name an off-chain owner. The failing shape is six names
+8. **Check E2 — the five named but not explained.** For each of the five rows, `name` and `does` must
+   both be non-empty and `does_source` must name an off-chain owner. The failing shape is five names
    and no sayings — a list that looks like a discharge and is not one.
 
 9. **Check E3 — the convention never stated.** The only admissible evidence is `text` from step 4.
@@ -88,7 +88,7 @@
     left, a place that opens itself over a battle in progress "only once". Each moves the event back
     inside the turn, which is the same failure under five descriptions.
 
-13. **Run D, the defeater, against the carriers and never against a player.** Ask whether the six
+13. **Run D, the defeater, against the carriers and never against a player.** Ask whether the five
     acts and the numeral convention can in fact be learned from the play surface alone, and answer
     from what that surface's carriers deliver — the marks admitted on a control, the two addresses,
     the two renderings. Never from how quickly some player worked it out; a defeater decidable by

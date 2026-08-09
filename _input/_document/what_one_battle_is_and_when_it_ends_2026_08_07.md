@@ -43,8 +43,11 @@ player chooses on the belief that a given move leads to a given outcome.
 
 Two placements inside the order were settled deliberately and each excludes something. Lingering
 effects act **after** the opponent rather than before, so that an opponent felled by one still
-performs the act it announced — if they acted first, a lingering effect would work as a second way to
-cancel, which is what a different action does at a different cost. Expiry comes **before** the next
+performs the act it announced — if they acted first, a lingering effect would be a way of stopping an
+announcement, and nothing in this game stops one. (When this was written the exclusion was against a
+*second* way of stopping one, an action of a different cost doing it directly. That action was
+removed on 2026-08-10; the placement is unchanged, because it was already right on its own ground.)
+Expiry comes **before** the next
 announcement rather than after, so that one-turn things are already gone when the player reads what
 is coming; in the reverse order the screen would show guard standing beside a blow it will not be
 present to absorb.

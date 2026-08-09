@@ -37,7 +37,7 @@
 - **That the authoring route is not recoverable from the product.** Step 3 permits coincidence with the
   corpus's own designation and never requires difference; step 9 records that resemblance was evidence in
   neither direction. Both presuppose that a word arrived at by composing and a word arrived at by
-  compressing can be the *same string* — the six single-word actions are exactly that case — so nothing
+  compressing can be the *same string* — the five single-word actions are exactly that case — so nothing
   about how a word was obtained survives in the word. This is why the verdict cannot be a comparison of
   the two designations, and why a row is neither obliged to differ nor passed for differing.
 
@@ -70,7 +70,7 @@
 
 ## The load-bearing fact
 
-**A description and a name can be the same string, and nothing in the string says which it is.** The six
+**A description and a name can be the same string, and nothing in the string says which it is.** The five
 single-word actions are the case where the corpus's own designation already reads as a name; coincidence
 is permitted precisely because the two are not distinguishable as marks. So the difference cannot be found
 by comparing the two designations, cannot be found by measuring one of them, and cannot be found by asking
@@ -107,7 +107,7 @@ for room. None of the presuppositions above supplies any of them, and none may b
   figure.
 
 - **What the names actually are.** No play-side word for any referent is supplied or implied here. This
-  file states what the writing of such a word presupposes; it does not fill a slot, and the six actions'
+  file states what the writing of such a word presupposes; it does not fill a slot, and the five actions'
   standing remains a verdict on form rather than a record that their play-side names have been written.
 
 - **Whether the other player-facing strings are designations at all.** Rostered unsettled by step 1 and

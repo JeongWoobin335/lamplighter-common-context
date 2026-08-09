@@ -15,7 +15,7 @@ Together they aim at a bottom-of-screen surface whose cost to read is **paid onc
 
 The identity is the *form* of the surface, not the actions on it and not the completeness of the screen. The goal may not widen into:
 
-- what the six actions do, cost or are worth in a situation — settled by the corpus's action table and its commentary, not here;
+- what the five actions do, cost or are worth in a situation — settled by the corpus's action table and its commentary, not here;
 - which values must be visible for a decision to be possible — a sufficiency requirement, a different concern;
 - what a picture may say about magnitude — a rule this goal presupposes and does not restate.
 

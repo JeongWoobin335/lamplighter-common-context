@@ -16,11 +16,11 @@
   crowding — exactly the judgement step 4 refuses. The region set arrives enumerated from elsewhere;
   this task consumes that closure and cannot supply it.
 - **That naming an act and saying what it does are two separable performances.** Step 2 owes both for
-  each of the six, and step 7 lists "the six named but not explained" as its own failure shape. If
-  explaining followed from naming, that shape could not be observed, and a list of six names would
+  each of the five, and step 7 lists "the five named but not explained" as its own failure shape. If
+  explaining followed from naming, that shape could not be observed, and a list of five names would
   discharge the step. The task's insistence that it does not is a claim that the two can come apart in
   a real build.
-- **That what the six acts do is already settled and is sayable in words.** Step 2 tells; it does not
+- **That what the five acts do is already settled and is sayable in words.** Step 2 tells; it does not
   decide. So the behaviours arrive fixed from the rule and quantity identities, and each is the kind
   of thing a sentence can complete — a behaviour with a case that must be re-learned every turn could
   be described here but not *told once*, and the whole once-and-never-again structure would be paying
@@ -59,7 +59,7 @@
   no inspection could return no on it; making it the subject would make the check unfailable in
   principle while looking rigorous.
 - **That the defeater is decidable by looking at the play surface.** Step 7's one finding that defeats
-  the task — that the six acts and the convention can in fact be learned from the play surface alone —
+  the task — that the five acts and the convention can in fact be learned from the play surface alone —
   is a claim about what that surface's carriers deliver, not about how clever a given player is. If it
   were the latter, the defeater could be asserted of any build and the debt could always be argued
   away without building anything.
@@ -101,7 +101,7 @@ because the corpus does not contain one.
 ## The load-bearing fact
 
 **Being learnable and having been told are different facts, and no amount of the first ever produces
-the second.** A build whose band and controls carry everything perfectly has made the six acts and the
+the second.** A build whose band and controls carry everything perfectly has made the five acts and the
 numeral convention *available*; availability is a property of a drawing, and it is fully compatible
 with the telling never having occurred. That is why the debt cannot be paid by the play surface
 getting better at anything, why three of the five failure shapes are invisible to every inspection

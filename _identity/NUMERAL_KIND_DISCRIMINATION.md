@@ -52,7 +52,7 @@ inspectable answer.
   takes the inventory as already settled and answers how two numerals sharing one control are told
   apart by **kind**. The two are independent in both directions: a band that is one row, icon-only
   and carries nothing superfluous can still print 6 and 1 side by side at identical size and weight
-  with no positional convention, passing `ACTION_BAND` and failing this; six labelled cards, each
+  with no positional convention, passing `ACTION_BAND` and failing this; five labelled cards, each
   with its delivered quantity large at the top-left and its cost small at the bottom-right, fail
   `ACTION_BAND` at its first clause while satisfying this entirely. This question would still arise
   on a surface that was not a band at all.
@@ -102,8 +102,11 @@ links**, because no staged run produced it and a fabricated link would be worse 
   § *What this game looks like* — the paragraph beginning "So each entry carries a shape and **two
   numerals, and no word**", which states that the two numerals are of different kinds, that one is
   counted against a life total and the other against the capacity left this turn, that they are told
-  apart on the control itself by where each sits and how each is drawn and never by a word, and that
-  Rattle delivers no quantity of its own and shows only its cost.
+  apart on the control itself by where each sits and how each is drawn and never by a word. That
+  paragraph illustrated the empty delivered place with the erasing action; the action was removed on
+  2026-08-10 and the illustration went with it, while the clause it illustrated — an act delivering no
+  quantity of its own carries the shape and the cost alone, and the place stays a place rather than
+  becoming a zero — stands unchanged and is what this identity rests on.
 - Corpus (owning): [`what_the_screen_must_carry_for_a_decision_to_be_possible_2026_08_07.md`](../_input/_document/what_the_screen_must_carry_for_a_decision_to_be_possible_2026_08_07.md)
   § *What must be on screen for a decision to be possible* — the paragraph beginning "Where two of
   these numbers stand on the same control", which fixes the requirement, the wrong-arithmetic

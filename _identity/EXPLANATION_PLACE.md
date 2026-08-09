@@ -40,11 +40,11 @@ Four clauses, and the later three are readable only because of the first.
 - **Reached once before, available on demand after.** Entered before the first choice of the game, and
   reachable from the band at any time after it. Before, because a first choice made without it is a
   guess; after, because the need is occasional rather than never.
-- **Two things it owes, in words.** Each of the six acts — Cut, Hold, Pierce, Rot, Rattle, Mend — named
+- **Two things it owes, in words.** Each of the five acts — Cut, Hold, Pierce, Rot, Mend — named
   and said what it does (that Cut takes life, that Hold's guard stands only against a blow already
   announced and is gone whether it was met or not, that Pierce is not measured against guard, that Rot
-  delivers at the end of each of several turns rather than now, that Rattle removes what was announced
-  instead of doing harm, that Mend restores and wins nothing). And the numeral convention: **which place
+  delivers at the end of each of several turns rather than now, that Mend restores and wins nothing).
+  And the numeral convention: **which place
   on an entry carries what the act delivers and which carries what it costs** — "a convention held by
   position and drawing is one nobody is born knowing", and a player never told which corner is which
   "has been handed the wrong arithmetic just as surely as if the two had been drawn alike".
@@ -70,15 +70,15 @@ would be invented, not derived — see *What the corpus leaves unsettled*.
 
 The identity is mechanically checkable against a built game, and each of these is an inspectable failure:
 
-1. **There is no such place.** The six shapes and two bare numerals are all the player is ever given.
+1. **There is no such place.** The five shapes and two bare numerals are all the player is ever given.
    This is the exact state the corpus names — "That leaves a debt, and it has been standing unpaid."
 2. **The explaining is on the play surface.** Printed on the band, parked beside it, or otherwise
    readable while a turn is being played. Separation fails and the avoided cost returns.
 3. **It cannot be entered before the first choice**, so the first battle is guessed at rather than learned.
 4. **It cannot be reached after the first choice**, so the telling is available only at a moment the
    player did not yet know they needed it.
-5. **An act is missing, or named without being explained.** Fewer than the six named; or a bare list of
-   six names with no statement of what each does. Naming is not telling.
+5. **An act is missing, or named without being explained.** Fewer than the five named; or a bare list of
+   five names with no statement of what each does. Naming is not telling.
 6. **The numeral convention is not stated** — nothing says which place on an entry carries the delivered
    quantity and which carries the cost.
 7. **It holds a value the turn's arithmetic needs.** Then the count must be interrupted to fetch it, and
@@ -97,7 +97,7 @@ arithmetic still unavailable".
   the expiry of explanation — is what *creates* this debt; asserting that a thing expires presupposes
   the thing and does not own it. That assertion is about **time**; this identity is about **existence
   and location**. Independent both ways: one row of icon-only controls carrying shape and cost and
-  nothing else satisfies `ACTION_BAND` entirely with no explaining place anywhere in the build; and six
+  nothing else satisfies `ACTION_BAND` entirely with no explaining place anywhere in the build; and five
   labelled cards fail `ACTION_BAND` at its first clause while a separate place still names each act and
   states the convention. `ACTION_BAND`'s own file confirms the boundary — the widest thing it locates
   beside itself is the announcement, and the corpus says of this place "It is not on the band and not
@@ -124,8 +124,8 @@ arithmetic still unavailable".
   record that they are not it). Sufficiency fixes which values must be present **at the moment the count
   runs**; this identity's exclusion clause is stated *against* that rule, not derived from it — this place
   by construction holds none of those values. It must not be allowed to swallow the sufficiency rule.
-- **Not the rules and quantities it states.** What Rattle does is settled by `CANCELLATION`; what a blow
-  takes by `HARM`; what a guard withstands by `GUARD`; what is spent by `CAPACITY`; what persists by
+- **Not the rules and quantities it states.** What a blow
+  takes is settled by `HARM`; what a guard withstands by `GUARD`; what is spent by `CAPACITY`; what persists by
   `LINGERING_EFFECT`; likewise `PREPARATION_MULTI_TURN_ACT`, `RESOLUTION_ORDER`, `OPPONENT_ORDER`,
   `WIN_CONDITION`, `ANNOUNCEMENT`, `LIFE`. This identity owns **the telling and not the told** — the
   corpus's list of what this place says quotes their behaviour verbatim, which is the evidence for the
@@ -133,7 +133,7 @@ arithmetic still unavailable".
 - **Not `PLAYER_FACING_NAME`.** That concept conditions what a designation standing where the player
   expects a name must be — a word that identifies without explaining. This place is where the explaining
   that a name may not do is allowed to live, which is a relation between them, not an identity. Both ways:
-  a build can name all six acts and all three opponents perfectly and hold no explaining place; and this
+  a build can name all five acts and all three opponents perfectly and hold no explaining place; and this
   place can say everything it owes in a build where an opponent is labelled with a description. (Adjudicated
   against that file's **declared ground**, its meaning not yet being authored.)
 - **Not `QUESTION_INESCAPABILITY`.** That is a property of a built battle, one entity per battle under
@@ -163,7 +163,7 @@ little, and this identity therefore asserts nothing:
    is "entered before the first choice of the game". Whether a build may let the player decline or skip
    that entry and still satisfy the clause is not stated.
 4. **Whether the two content obligations are a floor or the whole list.** The corpus fixes exactly two —
-   the six acts explained, and the numeral convention — and one exclusion (no value the count needs).
+   the five acts explained, and the numeral convention — and one exclusion (no value the count needs).
    Whether the place may additionally explain the opponents, the win condition or the capacity rule is
    neither permitted nor forbidden in the text.
 
@@ -177,7 +177,7 @@ Its entities are, per built game:
 - **the place itself**, with its lifecycle facts: the entry taken before the first choice, the reach-path
   available after it, the return-to-same-position on leaving, the record that opening spends nothing and
   takes no turn, and the record that it never self-opens over a battle in progress;
-- **six per-act explanation entries** — an action reference, its name in words, and the statement of what
+- **five per-act explanation entries** — an action reference, its name in words, and the statement of what
   that act does;
 - **one convention entry** — which position on an entry carries the delivered quantity and which carries
   the cost;
@@ -269,7 +269,7 @@ Run as the last step of authoring, per `identity_authoring_skill`:
 - **Single owner** — pass. This file is the only owner; the name is free vault-wide as verified above,
   and no standing identity carries the meaning.
 - **Naming** — pass. `_identity/EXPLANATION_PLACE.md`, `UPPERCASE.md` at the conventional path.
-- **Meaning separated from entity** — pass. The identity is the requirement; the built place, its six
+- **Meaning separated from entity** — pass. The identity is the requirement; the built place, its five
   act entries, its convention entry and its lifecycle facts are entities, enumerated under
   *Identity / entity boundary* and asserted nowhere as the identity itself.
 

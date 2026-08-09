@@ -35,7 +35,7 @@
 5. **Write the play-side word for the play side, and record `resemblance: evidence in neither direction`
    as a constant.** That field is a constant precisely because it is not computed: composing and
    compressing can yield the same string, so the string does not say which happened. A row is therefore
-   never passed for differing from its clause and never failed for coinciding with it — the six
+   never passed for differing from its clause and never failed for coinciding with it — the five
    single-word actions are the coinciding case, and they are not thereby settled.
 
 6. **Check R1 — the referent survives the crossing.** For each `designates: yes` row, confirm that the

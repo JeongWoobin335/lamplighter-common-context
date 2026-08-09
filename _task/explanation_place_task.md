@@ -1,4 +1,4 @@
-# Task — stand one place off the play surface, tell the six and the convention in it once, and let the check come back no
+# Task — stand one place off the play surface, tell the five and the convention in it once, and let the check come back no
 
 *Derived by reading [`_goal/explanation_place_goal.md`](../_goal/explanation_place_goal.md).*
 
@@ -9,10 +9,10 @@
    it. A place identified after the explaining words already exist somewhere is not a place; it is a
    name given afterwards to wherever the words happened to land. The first failure the goal names is
    *no such place at all*, and it is caught by looking for the place, not by finding the words.
-2. **Name all six acts in that place, and say what each one does.** Six entries arrive from the band
-   already fixed; every one of them is named here in words and told what it does. Six named and not
-   explained is a separately named failure, so a list of six names is not a discharge of this step —
-   the naming and the saying are two obligations and both are owed for each of the six.
+2. **Name all five acts in that place, and say what each one does.** Five entries arrive from the band
+   already fixed; every one of them is named here in words and told what it does. Five named and not
+   explained is a separately named failure, so a list of five names is not a discharge of this step —
+   the naming and the saying are two obligations and both are owed for each of the five.
 3. **State the numeral convention in words, in that place.** Say which place on an entry carries what
    the act **delivers** and which place carries what it **costs**. The convention itself arrives
    already settled and held identical across every control; this step does not fix it and may not
@@ -35,28 +35,28 @@
    trades any one of them away has re-charged the teaching at choosing time.
 7. **Run the check on the build, and let it come back no.** Ask the one inspectable question: *was
    the telling given, once, in a place the turn is never played on?* Five failure shapes are what to
-   look for — no such place; the six named but not explained; the convention never stated; the words
+   look for — no such place; the five named but not explained; the convention never stated; the words
    printed on the play surface; a counted value standing among them. Three of these are invisible to
    every inspection that looks only at the play surface, so a build that passes every other check may
    still fail here, and this check must be allowed to fail it. **Repair only by putting the missing
    telling into this place, or by taking an offending word or value out of it** — annotating the band
    or the controls is not a repair here, it is the failure the band's own refusal already forbids.
-   One finding defeats the task rather than failing the build: if the six acts and the numeral
+   One finding defeats the task rather than failing the build: if the five acts and the numeral
    convention can in fact be learned from the play surface alone, the debt was never incurred —
    record that and stop, do not build the place anyway.
 8. **Emit the explaining-place record**: that the place exists and how it stands apart from the play
-   surface; for each of the six, its name and what it was said to do; the numeral convention as
+   surface; for each of the five, its name and what it was said to do; the numeral convention as
    actually stated; the entry taken before the first choice and the reach available after it; the
    four lifecycle facts of step 6; the counted values checked absent; and the result of step 7's
    check — as the record that the telling was **given**, rather than assumed to have been picked up.
 
 ## What the task is not
 
-Not the deciding of **what** the six acts do — that arrives fully settled from the rule and quantity
+Not the deciding of **what** the five acts do — that arrives fully settled from the rule and quantity
 identities, and this task only says in words what they settled. Not the fixing of **which place on a
 control carries which numeral** — `NUMERAL_KIND_DISCRIMINATION` owns that the convention is
 recoverable; this task owns that it was stated, and a build passing that one perfectly still owes
-this one. Not the composing of the band itself — `ACTION_BAND` settles the six entries, their marks
+this one. Not the composing of the band itself — `ACTION_BAND` settles the five entries, their marks
 and their order, and hands them here as an inventory to explain; its expiry clause creates this debt
 and cannot pay it. Not the region set of the play screen — `SCENE` enumerates its regions closed, and
 this place is none of them. Not whether words can be drawn at all — `TYPEFACE`. Not the deciding of
@@ -83,7 +83,7 @@ nothing:
    the entry happen before the first choice. Whether a build may let the player decline or skip it is
    not decided here, so step 8 records which of the two a build did without scoring it.
 4. **Whether the two content obligations are a floor or the whole list.** Exactly two are required —
-   the six acts explained, and the numeral convention — under the one exclusion of step 5. Whether
+   the five acts explained, and the numeral convention — under the one exclusion of step 5. Whether
    the place may additionally explain the opponents, the win condition or the capacity rule is
    neither required nor ruled out, so the record's content list is left open rather than closed.
 

@@ -101,7 +101,7 @@ const MAKER_SUPPLIED_HEAD = {
   },
   grain: {
     verbatim:
-      'An ordering is a sequence of turns. One turn is one multiset of the six ' +
+      'An ordering is a sequence of turns. One turn is one multiset of the five ' +
       'actions whose total cost is within the capacity, taken in the fixed order ' +
       'turnPlans() lays them out in. A line that settles before the bound is one ' +
       'ordering of that length and has no continuations. The acts an ordering ' +
@@ -119,8 +119,8 @@ const MAKER_SUPPLIED_HEAD = {
       supplied_by: MAKER,
     }],
     winds_up: [{
-      acts: ['rattle'],
-      text: 'Rattle — the named act',
+      acts: ['hold'],
+      text: 'Hold — the named act, at the wind-up grain',
       supplied_by: MAKER,
     }],
     wraps: [{
@@ -194,18 +194,27 @@ const clone = s => JSON.parse(JSON.stringify(s));
 // the reason the date is here: a showing whose moment is the carrier's
 // authoring, with nothing since, is an ABSENT showing, and a carrier correct on
 // the day it was written is the case this check exists for, not an excuse.
-const CARRIER_INVENTORY_AUTHORED = '2026-08-09';
-// Two of these entries were written by the showing itself, on its first run,
-// and are kept as it found them rather than as they were first guessed:
-//   `announced` and `prepare` stand as bare paths because both are null in
-//   reachable states, and a null is a leaf;
-//   `player.lingering[].count` and `.value` were declared and REMOVED, because
-//   the census could not find them in any reachable state — nothing in the
-//   engine places a lingering effect on the player, though the turn fires them
-//   for that seat. If one is ever placed there, the census will find a path the
-//   inventory does not declare and this check will stop.
+const CARRIER_INVENTORY_AUTHORED = '2026-08-10';
+// Every entry here was written by the SHOWING and not by a guess, and it has now
+// been corrected twice by its own census rather than by anyone's opinion:
+//   `prepare` stands as a bare path because it is null in reachable states and a
+//   null is a leaf;
+//   `player.lingering[].count` and `.value` were declared and REMOVED on
+//   2026-08-09, because nothing in the engine places a lingering effect on the
+//   player though the turn fires them for that seat;
+//   **`announced` as a bare path was declared and REMOVED on 2026-08-10.** It was
+//   there because the erasing action set `announced` to null and a null is a
+//   leaf. That action was removed from the game this cycle, nothing else ever
+//   nulls the field, and the census stopped finding the path. THE CHECK CAUGHT
+//   THIS, in the seat, before any verdict was admitted: the first run after the
+//   engine changed came back `diverged` on all six walks and printed
+//   "the inventory declares `announced` and the battle does not hold it". That is
+//   the whole reason the check exists, and it is recorded as a catch rather than
+//   tidied away. `announced.kind` and `announced.value` stay, the object always
+//   being there while a battle is open; `announced.remaining` stays, only the
+//   preparing opponent producing it.
 const DECLARED_BATTLE_FIELDS = [
-  'announced', 'announced.kind', 'announced.remaining', 'announced.value',
+  'announced.kind', 'announced.remaining', 'announced.value',
   'capacity',
   'foe.guard', 'foe.guardPending', 'foe.life',
   'foe.lingering', 'foe.lingering[].count', 'foe.lingering[].value',
@@ -271,7 +280,7 @@ function showCarriersCurrent() {
   try {
     for (let i = 0; i < OPPONENTS.length; i++) {
       let s = announce(openBattle(i));
-      for (const path of [['hold', 'rot', 'cut'], ['rattle', 'cut'], ['pierce', 'pierce', 'pierce']]) {
+      for (const path of [['hold', 'rot', 'cut'], ['mend', 'cut'], ['pierce', 'pierce', 'pierce']]) {
         for (const id of path) if (canAfford(s, id)) act(s, id);
         for (const p of fieldPaths(s)) seen.add(p);
         if (s.outcome !== null) break;
@@ -767,6 +776,75 @@ const deepCopy = v => {
   return v;
 };
 
+// ═════════════════════════════════════════════════════════════════════════════
+// PAST THE BOUND — a SECOND, SEPARATE record, and never part of the ledger.
+//
+// Corpus, what_decides_the_outcome § "A bounded emptiness is not an emptiness":
+// the walked ledger reports the avoidance set empty over what it reached, and
+// two different things produce that report — the battle forcing its act, and
+// the horizon stopping one turn short of the turn an avoiding line would have
+// won on. So "**A `yes` is not written down until the avoidance set has been
+// looked for again past the bound the enumeration could reach**, and the second
+// search is written beside the verdict with its own bound stated, whatever it
+// found. Where the two disagree, the deeper one stands and the verdict is a
+// `no`, because what the deeper search returns when it disagrees is a witness,
+// and a witness carries no bound."
+//
+// QUESTION_INESCAPABILITY says the same thing from its own side: a `no` "rests
+// on one reached, self-contained, positive event that nothing outside it
+// supports and nothing outside it can touch, and enlarging the horizon cannot
+// unmake it". A witness found at fourteen turns is that event exactly as much as
+// one found at four.
+//
+// This is NOT the ledger and must not be folded into it. The ledger is an
+// exhaustive enumeration to a declared bound, and Q4 tests its completeness;
+// this is an EXISTENCE SEARCH over a longer horizon and enumerates nothing — it
+// is memoised, it prunes, and it stops at the first witness. Reporting them as
+// one artifact would make Q4's completeness claim false. Two records.
+//
+// The stop rule's "enlarging the bound after a no" is the opposite reflex and is
+// not this: that one enlarges a horizon hoping to LOSE a witness. This one looks
+// further hoping to FIND one, and adopts whatever it finds.
+const PAST_THE_BOUND = 14;
+
+function searchAvoidingWin(battleIndex, bound, forbidden) {
+  const plans = turnPlans(PLAYER.capacity);
+  const forbid = new Set(forbidden);
+  const seen = new Set();
+  let nodes = 0;
+  const dfs = (state, depth, line) => {
+    if (state.outcome === 'won') return line;
+    if (state.outcome === 'lost' || depth > bound) return null;
+    const k = key(state) + '@' + depth;
+    if (seen.has(k)) return null;
+    seen.add(k);
+    nodes += 1;
+    for (const plan of plans) {
+      const st = deepCopy(state);
+      const performed = [];
+      let banned = false;
+      for (const id of plan) {
+        if (!canAfford(st, id)) continue;      // an unaffordable act is not performed,
+        if (forbid.has(id)) { banned = true; break; }   // and so is not in the line
+        act(st, id);
+        performed.push(id);
+      }
+      if (banned) continue;                    // this plan would have taken the named act
+      const next = [...line, performed];
+      if (st.outcome === 'won') return next;
+      if (st.outcome === 'lost') continue;
+      endTurn(st);
+      if (st.outcome === 'won') return next;
+      if (st.outcome === 'lost') continue;
+      const found = dfs(st, depth + 1, next);
+      if (found) return found;
+    }
+    return null;
+  };
+  const line = dfs(announce(openBattle(battleIndex)), 1, []);
+  return { line, nodes, bound };
+}
+
 // SKILL step 10 / Q4 — the enumeration the declared grain yields for ONE turn,
 // counted a second and different way: a knapsack DP over the action types,
 // rather than turnPlans()'s recursive construction. Two constructions agreeing
@@ -1120,7 +1198,7 @@ for (let i = 0; i < OPPONENTS.length; i++) {
   // step 4 — the frozen battle object.
   console.log(`  FROZEN    : battle object sha ${closure.battle_object_hash}, game source sha ${closure.game_source_hash}`);
   console.log(`              opponent order, its values, the capacity the turns' costs are`);
-  console.log(`              drawn against, and the six acts closed to change — deep-frozen,`);
+  console.log(`              drawn against, and the five acts closed to change — deep-frozen,`);
   console.log(`              so a write from any step of the walk throws.`);
 
   // step 5 — the walk.
@@ -1131,7 +1209,11 @@ for (let i = 0; i < OPPONENTS.length; i++) {
     'I' + (i + 1), 'inescapability', i,
     'stdout, VERDICT 2, this battle\'s "forced: …" verdict line'
   );
-  printSubstrate(sub);
+  // NOT printed here. Cycle 5's file printed the record between opening and
+  // closing it, so the disposition line read `undefined` on every
+  // inescapability walk - a substrate record that does not say its own
+  // disposition, which is the one thing C6 and the seat are about. It is
+  // printed after the close now, as the solvability walks already did.
   const t0 = Date.now();
   const startedAt = new Date().toISOString();
   const startedSeq = moment();
@@ -1142,6 +1224,7 @@ for (let i = 0; i < OPPONENTS.length; i++) {
     walkError = e;
   }
   const admitted = closeSubstrate(sub, startedAt, new Date().toISOString(), startedSeq);
+  printSubstrate(sub);
   if (!admitted) {
     console.log(`  ${sub.disposition}`);
     for (const d of sub.divergence) console.log(`    DIVERGENCE — ${d}`);
@@ -1314,9 +1397,42 @@ for (let i = 0; i < OPPONENTS.length; i++) {
       console.log(`              ${vacuous ? 'VACUOUS — no row in the `won` column reads `won`: an empty winning set, true and worthless.' : 'NON-VACUOUS — rows read `won` and none of those avoided.'}`);
       if (vacuous) forced = 'vacuously';
     }
+    // ── PAST THE BOUND. Run on a `yes` because the corpus makes the obligation
+    //    fall there; run on a `no` too, and reported as `not owed`, so that the
+    //    line is present in every record and its absence never has to be read.
+    let deeper = null;
+    if (verdictKind === 'yes') {
+      const t1 = Date.now();
+      deeper = searchAvoidingWin(i, PAST_THE_BOUND, named);
+      const secs = ((Date.now() - t1) / 1000).toFixed(1);
+      console.log('  PAST THE BOUND (a SECOND record, not the ledger — an existence search,');
+      console.log(`              memoised and pruning, to ${PAST_THE_BOUND} turns, in ${secs}s over ` +
+                  `${deeper.nodes} states):`);
+      if (deeper.line) {
+        console.log(`              A WINNING LINE AVOIDING THE NAMED ACT EXISTS at ${PAST_THE_BOUND} turns.`);
+        console.log('              The bound was answering, not the battle. The deeper finding');
+        console.log('              stands and this verdict becomes NO: a witness carries no bound.');
+        for (const seg of writeOut(deeper.line).split('  |  ')) console.log(`                  ${seg}`);
+        forced = false;
+        verdictKind = 'no';
+      } else {
+        console.log(`              none found to ${PAST_THE_BOUND} turns. The yes stands, and it is`);
+        console.log(`              still a bounded emptiness — now bounded at ${PAST_THE_BOUND} rather`);
+        console.log('              than at 4. No bound is called sufficient here.');
+      }
+    } else {
+      console.log('  PAST THE BOUND: not owed — the obligation falls on a yes, and a witness');
+      console.log('              already exists that no horizon can unmake.');
+    }
+
     inescapability.push({
       name: spec.name, asks: spec.asks, verdict: verdictKind,
-      forced, witness: ledger.witness ? ledger.witness.ordering_written_out : null,
+      forced,
+      witness: ledger.witness ? ledger.witness.ordering_written_out
+             : (deeper && deeper.line ? writeOut(deeper.line) : null),
+      deeper: deeper ? (deeper.line ? `dodged past the bound, at ${PAST_THE_BOUND} turns`
+                                    : `searched to ${PAST_THE_BOUND} turns, no dodge found`)
+                     : 'not owed',
       question: head.questions[0].text,
     });
   }
@@ -1340,6 +1456,7 @@ for (const r of inescapability) {
   console.log(`  ${r.name}`);
   console.log(`     intended question : ${r.asks}`);
   console.log(`     actually forced   : ${f}`);
+  if (r.deeper) console.log(`     past the bound    : ${r.deeper}`);
   if (r.witness) console.log(`     dodged by         : ${r.witness}`);
 }
 

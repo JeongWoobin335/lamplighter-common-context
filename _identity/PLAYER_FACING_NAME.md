@@ -53,8 +53,8 @@ Three clauses, and the third is what makes this identity **override** a criterio
   it is not a ground either: this identity admits no designation for being accurate and refuses none for
   being inaccurate. Accuracy is not what it measures.
 
-Both populations already exist in the corpus. The six actions — *Cut*, *Hold*, *Pierce*, *Rot*,
-*Rattle*, *Mend* — are single words that identify without explaining, with the explaining done
+Both populations already exist in the corpus. The five actions — *Cut*, *Hold*, *Pierce*, *Rot*,
+*Mend* — are single words that identify without explaining, with the explaining done
 separately beside them; they satisfy this. The three opponents are carried only as whole clauses about
 behaviour — "the one that repeats", "the one that winds up", "the one that wraps itself" — and the
 corpus says of them outright "those are not names"; carried across unchanged they fail. One corpus, one
@@ -71,7 +71,7 @@ The release from resemblance is narrow, and three things commonly mistaken for i
   stays here." A name replacing the build-side description in the corpus would remove the very thing the
   builder tells the three apart by.
 - **It does not run the other way as evidence.** Non-resemblance is **permitted, not required**.
-  A name that happens to coincide with the corpus's own designation is not thereby faulty — the six
+  A name that happens to coincide with the corpus's own designation is not thereby faulty — the five
   actions are exactly that case, and they pass. Resemblance is not evidence of failure, and difference
   is not evidence of success; neither direction is a test.
 
@@ -81,7 +81,7 @@ The release from resemblance is narrow, and three things commonly mistaken for i
 corpus fixes that such a slot exists and must be filled — "The opponents' names" heads its list of what
 the player reads, and the explaining place says "Each action by name, in words" — and then declines to
 fill it, stating instead the condition on whatever does. Both populations the recognition found are
-inside this scope and inside one corpus: the three opponents failing, the six actions passing. The scope
+inside this scope and inside one corpus: the three opponents failing, the five actions passing. The scope
 is not the opponents' alone; the corpus's reason is general — "what a name must preserve is which thing
 is meant and not how this document described it" — so it reaches any referent the player ever meets
 designated, on the play surface and in the explaining place alike.
@@ -177,8 +177,8 @@ Recorded as gaps rather than filled, because filling them would put this file ab
 - **Any bound carrying a number.** "Short enough to be held in memory" is a bound with no figure. No
   character count, word count, syllable count or part-of-speech requirement is stated, and none is added.
 - **What the names actually are.** The corpus supplies **no play-side name for any referent** — not for
-  the three opponents, and not for the six actions in the language the player reads. What the corpus
-  settles is the **form** a designation must take. The passing verdict on the six actions is a verdict on
+  the three opponents, and not for the five actions in the language the player reads. What the corpus
+  settles is the **form** a designation must take. The passing verdict on the five actions is a verdict on
   the form the corpus gives them, not a record that their player-facing names have been written.
 - **Whether some other player-facing strings are designations at all.** The corpus's list of what the
   player reads also holds "the marks for guard and for what lingers, the control that ends the turn, the
@@ -205,7 +205,7 @@ is not any referent; it is the condition a designation is held to.
 - the explicit record that resemblance between the two is **not required and is not evidence either
   way**.
 
-**The degenerate entity** is the referent whose corpus designation is *already* a name — the six actions
+**The degenerate entity** is the referent whose corpus designation is *already* a name — the five actions
 — where description and name coincide. The row records that the coincidence is a **fact about that
 referent, not a rule**, so that the coincidence is never read back as a requirement on the others.
 

@@ -77,7 +77,7 @@ sake, or consistent with one another.
 
 And it may not read the release from resemblance backwards. Non-resemblance is **permitted, not
 required**: a name that happens to coincide with the corpus's own designation is not thereby faulty — the
-six single-word actions are exactly that case and they pass — so difference is not evidence of success
+five single-word actions are exactly that case and they pass — so difference is not evidence of success
 any more than resemblance is evidence of failure. The release is also conditioned: it frees the wording
 and never the **referent**, so a designation that reaches the player attached to a different thing has
 not used the release but broken the thing the release stands on.
@@ -96,7 +96,7 @@ none, because closing one here would put this file above its source.
   syllable or part-of-speech requirement is added.
 - **What the names actually are.** The corpus supplies no play-side name for any referent. This goal aims
   at the **form** whatever fills the slot must take; it does not aim at the slot being filled with any
-  particular word, and the passing verdict on the six actions is a verdict on their form, not a record
+  particular word, and the passing verdict on the five actions is a verdict on their form, not a record
   that their player-facing names have been written.
 - **Whether several other player-facing strings are designations at all** — the marks for guard and for
   what lingers, the control that ends the turn, the cards that close a battle. Their standing is open in

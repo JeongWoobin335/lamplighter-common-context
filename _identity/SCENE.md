@@ -79,3 +79,4 @@ links because no stage artifact covers it, and none is invented here.
 ## Chain position
 
 → definesGoal — [scene_goal](../_goal/scene_goal.md)
+→ definesGoal — [place_without_contest_goal](../_goal/place_without_contest_goal.md)

@@ -114,7 +114,7 @@ performed against a **built** game and is answerable by looking at it.
 
 ## What the task is not
 
-Not the telling the explaining place owes — `EXPLANATION_PLACE` owns the six acts explained and the
+Not the telling the explaining place owes — `EXPLANATION_PLACE` owns the five acts explained and the
 numeral convention stated, and step 7 checks the **reach** and carries no copy of that content; a build
 may pass this task with that one perfectly unsatisfied, and the reverse. Not the shape of a run —
 `PLAYTHROUGH`, whose entities are an ordered triple of contest instances with their results, in which

@@ -135,7 +135,7 @@ and it records no disagreement with any of them.
   this state is not a requirement that contains it — the corpus hands over the independence proof
   directly. Both directions, runnable against a build: a build with a perfect unbegun state and **no
   explaining surface anywhere** satisfies this identity in full and fails `EXPLANATION_PLACE` at its own
-  failure 1 verbatim ("The six shapes and two bare numerals are all the player is ever given"); and a
+  failure 1 verbatim ("The five shapes and two bare numerals are all the player is ever given"); and a
   build in which opening the address begins contest one immediately, with the explanation pushed across
   the screen unasked before the first choice, satisfies all four of `EXPLANATION_PLACE`'s clauses by the
   corpus's *first* satisfier and fails this identity at failure shape 1. Two further asymmetries confirm
@@ -370,7 +370,7 @@ Its entities are, per built game:
 `PLAYTHROUGH`'s entities are ordered triples of contest instances with their results; `BATTLE`'s are
 battle instances with an opening state, interior spans and an end; `RESTART`'s are the lost attempt, the
 state returned to and the residue check; `SCENE`'s are screen compositions over a closed region set;
-`EXPLANATION_PLACE`'s are the place itself with its lifecycle facts, six per-act explanation entries, one
+`EXPLANATION_PLACE`'s are the place itself with its lifecycle facts, five per-act explanation entries, one
 convention entry and the exclusion verdict. None of the five rows above is a contest instance, a battle
 instance, a restart, a play-surface region, or an act explanation.
 
