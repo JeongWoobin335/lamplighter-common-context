@@ -126,6 +126,27 @@ read in Korean, and the numerals stay numerals. Only what is *played* is Korean;
 not. The corpus, and the names things carry inside the code, are read by whoever makes this and never
 by whoever plays it, and translating them would cost the maker without giving the player anything.
 
+Crossing costs something that is not translation, and the opponents are where it shows. This document
+calls the three by what they do — *the one that repeats*, *the one that winds up*, *the one that wraps
+itself* — and those are not names. They are descriptions, written so that whoever builds this can tell
+which is meant, and each one is a whole clause about behaviour. **A description carried across
+unchanged arrives as a description**, and the player then meets a label where a name should be: a
+sentence about a thing, standing in the place a thing is called by. What the player faces has a name —
+a word said aloud that does not explain itself, short enough to be held in memory and reached for the
+way the band's shapes are reached for by eye. The description stays here, doing the work it was written
+for; the name is made for the screen. The two need not resemble each other, because what a name must
+preserve is which thing is meant and not how this document described it, and a name that reads as a
+summary of behaviour has failed at being a name however faithful it is.
+
+The same holds wherever this document's own phrasing would otherwise be carried onto the screen
+intact. **Everything the player reads is composed in the language it is read in**, from what the corpus
+settled rather than from the corpus's words. A heading in English — a label, a colon, a fragment after
+it — is not a sentence in Korean, and rendered word for word it arrives as something nobody would say;
+so does a possessive chain, and so does a phrase whose grammar was the source language's. The corpus
+fixes what must be true of a line: what it states, that it may not wobble as a value inside it
+changes, that a value it carries stays exact. What the line actually is, is written by whoever writes
+in that language, and it is judged by whether a reader of that language would say it.
+
 This settles nothing about which face draws it, and instead makes a standing condition bite: a face is
 chosen for the letters it can actually draw, and the letters it will now be asked to draw are Hangul
 syllables rather than Latin ones. What that requires is treated where drawing letters is treated.
@@ -147,6 +168,31 @@ its cost. The two numerals are of **different kinds**: one is counted against a 
 against the capacity left this turn, and a player who takes one for the other has been handed the
 wrong arithmetic. They are therefore told apart on the control itself — by where each sits and by how
 each is drawn — and never by a word saying which is which.
+
+That leaves a debt, and it has been standing unpaid. An explanation that expires must first have been
+given, and the band gives none — six shapes and two bare numerals say nothing about what any of them
+does. If nothing else explains, the first battle is not learned but guessed at, and the claim that the
+words are cost without benefit after it is a claim about a lesson nobody taught.
+
+**So the explaining happens in a place of its own, entered before the first choice of the game and
+reachable from the band at any time after it.** It is not on the band and not beside it: a control
+reached for cannot also be read, and an explanation parked next to the row would be read at every
+choice for as long as the game is played, which is the whole cost the band exists to avoid. Putting it
+somewhere else is not hiding it — hiding a value the count needs is forbidden, and this is not a value
+the count needs. It is what makes the values mean anything the first time.
+
+What it says is exactly what the band cannot. Each action by name, in words, and what it does — that
+Cut takes life, that Hold's guard stands only against a blow already announced and is gone whether it
+was met or not, that Pierce is not measured against guard, that Rot delivers at the end of each of
+several turns rather than now, that Rattle removes what was announced instead of doing harm, that Mend
+restores and wins nothing. And it says what the two numerals on an entry are: which place carries what
+the act delivers and which carries what it costs, since a convention held by position and drawing is
+one nobody is born knowing, and a player who was never told which corner is which has been handed the
+wrong arithmetic just as surely as if the two had been drawn alike.
+
+While it is open no choice is being made and no turn is running, so the count it would have interrupted
+is not a count in progress. Leaving it returns to the same position. Nothing is spent to open it, it
+takes no turn, and it never opens itself over a battle in progress.
 
 The announcement is given **the width of the scene**, between the figures and the band. It is the
 single thing the player is choosing against, and its size on screen should say so — everything else

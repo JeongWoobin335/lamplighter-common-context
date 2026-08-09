@@ -48,6 +48,18 @@ Guard differs from life in the way that matters: life once reduced stays reduced
 on a clock rather than on use. If it persisted, raising it early and topping it up would be correct
 and the question of when to raise it would not exist.
 
+**This turn is counted from the seat of whoever raised the guard.** The two sides do not act at the
+same point: within a turn the player acts first and the opponent second, so harm from the player
+arrives before harm from the opponent does. A guard the player raises therefore stands against a blow
+arriving later in the same turn, while a guard the opponent raises on itself has nothing left to meet
+in the turn it went up and stands against the player's acts on the next one. Both last exactly one
+arrival of the other side's harm and both expire whether anything met them or not; what differs is
+only where that arrival falls in the fixed order. Read the other way — every guard gone at the same
+boundary whoever raised it — an opponent that guards itself absorbs nothing it could ever have
+absorbed, its guard costs it a turn and buys it nothing, and an opponent described as hard to cut is
+cut exactly as easily as one that never guards. That reading is available from the words alone and is
+wrong, so the seat is said here rather than left to be inferred.
+
 **Some harm is not measured against guard at all** and goes straight to life. Because such an action
 exists, a turn spent on guard can be the wrong turn even when a blow is incoming, and guard does not
 become the answer to every announced act.

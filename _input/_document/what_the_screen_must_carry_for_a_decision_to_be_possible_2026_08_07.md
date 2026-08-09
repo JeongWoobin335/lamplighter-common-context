@@ -35,6 +35,15 @@ restarted one. An action that delivers no quantity of its own shows only its cos
 absence of a value, not a value of zero, and it is why nothing is drawn in the place a value would
 have stood.
 
+The list above is what a *count* needs, and it is not everything a player needs. What a control is, and
+what a convention on it means, are needed once and then not again, and requiring them on the screen at
+every choice would defeat the reason the convention was preferred to a word. So they are said
+elsewhere, in a place that is not part of the screen the turn is played on and is not read while a turn
+is being played. That is not the hiding this section forbids: what is forbidden is a value the
+arithmetic needs being unavailable at the moment the arithmetic runs, and none of these is one. What
+would be forbidden is the reverse — a convention nobody was ever told, which leaves the numbers present
+and the arithmetic still unavailable.
+
 **A proportion may stand BESIDE the number; it may never stand INSTEAD of it.** A bar drawn alongside
 an exact life total takes nothing away from the count and adds a reading the count is slow at — how
 close this is to over, seen without arithmetic. What is forbidden is the substitution, not the bar. So
