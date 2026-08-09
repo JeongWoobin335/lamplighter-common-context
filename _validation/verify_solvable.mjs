@@ -20,7 +20,7 @@ import path from 'node:path';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const GAME = path.resolve(
   HERE, '..', '..',
-  'demo_play_puzzle_battle_game_supporter', 'runs', '20260808_game', 'game'
+  'demo_play_puzzle_battle_game_supporter', 'runs', 'game'
 );
 
 const { openBattle, announce, act, endTurn, actionById } =
