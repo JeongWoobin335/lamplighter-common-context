@@ -37,19 +37,19 @@ different problem.
 |---|---|---|
 | **Cut** | 1 | 6 harm |
 | **Hold** | 1 | 5 guard |
-| **Pierce** | 2 | 4 harm, not measured against guard |
+| **Pierce** | 1 | 4 harm, not measured against guard |
 | **Rot** | 1 | places 2 harm at the end of each of three turns |
-| **Rattle** | 2 | erases the act the opponent announced |
-| **Mend** | 1 | restores 5 |
+| **Rattle** | 2 | erases the act the opponent announced, where that act is aimed at the player |
+| **Mend** | 2 | restores 5, never above where the battle began |
 
 **Brightness is 3 each turn**, so a turn holds one cost-2 and one cost-1, or three cost-1s, and never
 two cost-2s.
 
 Cut is the baseline and every other action is judged against it. Hold gains only on a turn whose blow
-is already announced; on any other turn its 1 brightness buys nothing. Pierce costs twice Cut's
-brightness for two less harm, so against an opponent that does not guard it is strictly worse — 2
-brightness for 4 versus 1 brightness for 6 — and against one holding 5 guard it is the reverse, 4
-landing against Cut's 1. Rot delivers 6 in total across three turn-ends, so it is behind Cut in a
+is already announced; on any other turn its 1 brightness buys nothing. Pierce buys two less harm for
+the same brightness, so against an opponent that does not guard it is strictly worse — 4 against 6 —
+and against one guarding heavily enough that a Cut is swallowed whole it is the reverse, 4 landing
+against Cut's nothing. Rot delivers 6 in total across three turn-ends, so it is behind Cut in a
 battle ending within two turns and ahead in one running four or more, making it the only action whose
 worth depends on estimating how long the battle will run. Rattle does no harm at all and costs 2, so
 using it on a *strikes for 6* removes 6 at a price that would have bought 12 of Cut; against a
@@ -61,6 +61,84 @@ the list a problem rather than a menu — recognising the minority of turns wher
 what the player is being asked for. More actions would blur which of them each opponent asks about;
 at six the reading stays legible, at twelve several would overlap enough that pressing roughly the
 right kind of thing would work.
+
+**That has to be true of all six and not of three of them.** An entry that is never plainly a loss is
+an entry that never has to be recognised, and one such entry is enough to turn the list back into a
+menu: it can be reached for on any turn without reading anything, and every turn it is reached for is
+a turn some other entry was not needed on.
+
+### What a capacity buys, and what a condition discounts
+
+The prices above are not six separate decisions and the table can be read back. **One capacity buys
+an act that reduces the opponent's life. Two buys an act that does not. A condition on when the act
+may be taken at all buys the discount back.** Cut and Rot cost 1 and both reduce the opponent's life,
+Rot later rather than now; their magnitudes and their conditions differ, which is what makes them
+different questions, but the purchase is of the same kind and so is its price. Rattle costs 2 and does
+no harm at all. Hold does no harm either and yet costs 1, and what pays for that discount is the
+condition it bears: it is worth its cost only on a turn whose blow is already announced and buys
+nothing on any other.
+
+Four of the six sit exactly where that law puts them. **Two do not, and neither misfit is cosmetic —
+each of them is why one of the three opponents cannot ask its question.**
+
+**Mend is the first. It neither harms nor
+advances winning — this document says so in the same breath it introduces it — and it bears no
+condition whatever: there is no turn on which restoring is the wrong shape of act, only turns on
+which it is worth a little less. Priced at 1 restoring 5, it stands beside Hold's 1 absorbing 5 as
+**the same purchase with the condition removed**. Whatever an ordering achieves by guarding against
+an announced blow, the same ordering achieves by restoring instead, on that turn or any later one,
+for the same capacity — so there is no turn on which Hold is the right choice and Mend is not.
+
+That is fatal to a question rather than merely untidy. One of the three opponents is built to ask
+when Hold is a gain, and **a question cannot be asked while a strictly easier action answers it.** No
+arrangement of that opponent repairs this: its order, its values and how much it can take are all
+outside the comparison, because the comparison is between two of the player's own entries and holds
+whatever is standing opposite. Correcting the opponent is the first repair and it cannot reach here.
+
+**So Mend costs 2** — which is what the reading of the other five already said an act that neither
+harms nor advances and bears no condition must cost. Nothing else about it changes: it still restores
+5, still cannot carry a life total above where the battle began, and still wins nothing. What changes
+is that a capacity spent guarding an announced blow now buys twice what a capacity spent restoring
+buys, the condition is worth bearing, and Hold has turns on which it is the answer. And because a
+turn never holds two acts of cost 2, restoring now competes with piercing and with erasing instead of
+riding along beside them.
+
+**Pierce is the second, and its misfit is the reason the third opponent cannot ask its question.**
+Pierce reduces the opponent's life, so by the law it costs 1, and it is priced at 2. The paragraph
+above justified the 2 by saying it buys reach past guard rather than magnitude — and that
+justification does not survive being read next to how guard actually resolves.
+
+Guard is a pool. The neighbouring document settles it: a declared 6 against a standing guard of 5
+lands as 1 **and the guard is spent**; guard 5 against an incoming 3 absorbs the 3 and *loses the
+remaining 2* at the boundary. So a guard is not a shield that reduces every blow of the turn; it is a
+quantity that the first blow eats. And a turn holds three acts. This document's own comparison —
+"against one holding 5 guard it is the reverse, 4 landing against Cut's 1" — is therefore true of the
+first Cut of a turn and false of the second, which meets no guard at all and lands its full 6. The
+comparison was written as though one blow arrived per turn. Three do.
+
+Read with three, **feeding the guard is always cheaper than going around it.** One capacity of Cut
+empties as much guard as it costs, and everything after it lands whole; two capacity of Pierce buys 4
+past a guard that the next 1 capacity would have removed for nothing. There is no guard value that
+reverses this while Pierce costs 2, because a turn admits at most one act of cost 2 and three of cost
+1: raise the guard high enough to make three Cuts worthless and the single Pierce beside them is
+worthless too. The opponent built to be hard to cut therefore cannot make cutting the wrong answer,
+and this was walked before it was written — every configuration of its order, its guard value, its
+strike and its life that the first repair could reach was tried, and not one was both solvable and
+asking.
+
+**So Pierce costs 1**, which is what the law says an act that reduces the opponent's life costs, and
+the rule it follows from would have been right before any battle existed: **buying reach past a guard
+may not cost more than feeding that guard costs, or the reach is never worth buying.** Nothing else
+about Pierce changes. It still delivers 4 where Cut delivers 6, so against an opponent that does not
+guard it is still plainly a loss — one capacity for 4 against one capacity for 6 — and it is still
+the only act of the three that is not measured against guard. What changes is that against a guard
+large enough to swallow a Cut, going around it is now a purchase a turn can actually make.
+
+Both of these are corrections of one of the six, which the neighbouring document permits only as a
+second resort and only under the obligations it states there. The first resort was tried and is
+recorded as exhausted in both cases, by walking and not by argument: for Mend the defect is a
+domination between two of the player's own actions and no opponent stands inside it; for Pierce the
+first repair was swept across the opponent's whole reachable range and came back empty.
 
 ## What the opponents are
 
@@ -96,6 +174,38 @@ gained. If anything carried, whether the third contest is solvable would depend 
 went, and the maker could not verify it without also fixing that.
 
 Winning the third ends it. There is nothing to do but start again, and no score or record is kept.
+
+**And the playthrough begins when the player begins it.** Opening an address is not the same act as
+beginning a contest, and this document has until now let the two be one act, so that arriving and
+being already in the first battle were the same event. That costs something real. The first
+announcement is on the screen before the player has looked at anything; the explaining place, which
+this document requires to be entered before the first choice, has to interrupt a battle already
+standing in order to be entered; and a player who opened the address to see what this was has had a
+turn begun on their behalf. Nothing in the design wants any of that — the whole game is reading what
+is announced before choosing against it, and the first thing it does is choose the moment for them.
+
+So there is a place before the playthrough where nothing has begun: **no battle is open, no
+opponent stands, no capacity is spent and nothing is at stake, and one deliberate act of the player's
+leaves it for the first contest.** It is not a battle and it is not a screen inside one; it is where
+the game is not yet running. Reaching it costs nothing and it is where the game is arrived at, once,
+before the first contest and again whenever the playthrough is over and there is nothing to do but
+start again.
+
+It is also the honest answer to a question the explaining place left open. That place is required to
+be entered before the first choice of the game, and there are two ways to satisfy it: push it across
+the player's screen unasked, or **put it where the player already is before anything has begun and
+let them enter it.** The second is what this settles. Before the first contest the player is standing
+somewhere with nothing at stake, and the explaining place is reached from there; the place itself is
+unchanged — the same place, the same words, the same going back to where you were — and what changes
+is only that its first entry is offered at a threshold rather than thrown over a battle. Entering it
+is therefore never unavoidable, and the claim that the explanation was *given* rests on it being
+plainly there and freely reachable at the one moment the player has nothing else to do, not on it
+having been forced.
+
+Nothing else may be added to that place because there is room. There is no score to show, no record
+to keep, no settings to offer and no saved game to resume, and each of those is absent from this
+design for a reason stated elsewhere in this corpus; a threshold that offers them would be offering
+things the game does not have.
 
 ## What this game looks like
 

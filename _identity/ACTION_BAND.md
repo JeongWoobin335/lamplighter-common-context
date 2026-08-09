@@ -18,15 +18,29 @@ sequenceNextIdentity: "none — outside the Stage-3 OrderedIdentityChain"
 
 ## What it IS
 
-**Action band** is the form the six choosable actions take on screen: **one row of icon-only controls along the bottom, each carrying its cost and nothing else** — a band, not six labelled cards.
+**Action band** is the form the six choosable actions take on screen: **one row of icon-only controls along the bottom, each carrying a shape, its numerals and no word** — a band, not six labelled cards.
 
-Its identity is a **form settled by the durability of what a mark gives the player**. A word explains, and an explanation is needed once; a shape locates, and locating is needed at every choice for as long as the game is played. So the surface keeps the two marks that never stop being needed — the shape that says *which action this is*, and the number that must be counted against the turn's capacity every turn — and drops the one whose work finishes after the first battle.
+Its identity is a **form settled by the durability of what a mark gives the player**. A word explains, and an explanation is needed once; a shape locates, and locating is needed at every choice for as long as the game is played. So the surface keeps the marks that never stop being needed — the shape that says *which action this is*, and the numerals that must be counted afresh every turn, one against a life total and one against the turn's capacity — and drops the one whose work finishes after the first battle.
 
 Three clauses, and the third is the ground the other two rest on:
 
 - **One band, not six cards.** The six read as a single row reached for, not as six panels read. "A card explains; a band is reached for."
-- **Two marks per entry.** An identifying shape and a cost numeral. Nothing else stands on a control.
+- **A shape and its numerals per entry, and no word.** An identifying shape, a numeral for what the act delivers and a numeral for what it costs; an entry whose act delivers no quantity of its own carries the shape and the cost alone. No word stands on a control.
 - **The expiry of explanation.** The player learns what an action does once and thereafter needs only to find it, so after the first battle the words are cost without benefit, while the row of shapes stays fast to read for as long as the game is played.
+
+## Superseded clause
+
+The second clause above once read:
+
+> **Two marks per entry.** An identifying shape and a cost numeral. Nothing else stands on a control.
+
+It lost force on **2026-08-09**, defeated by an amendment to the corpus paragraph this identity cites as its own source — [the_game_this_corpus_describes_2026_08_07.md · § What this game looks like](../_input/_document/the_game_this_corpus_describes_2026_08_07.md), which now reads:
+
+> So each entry carries a shape and **two numerals, and no word** — what the act delivers, and what it costs. Cut shows 6 and 1; Hold shows 5 and 1; Rattle delivers no quantity of its own and shows only its cost.
+
+What fell is the **count** and the **exclusivity**. What stands, and stood before the amendment, is the identifying shape, the cost numeral, and the refusal of the word — "and no word" is the defeater's own retention of it. The first and third clauses were not touched by the amendment and are unchanged.
+
+The full record — the spans, the division and its basis, the locations re-derived, the retained set, and the checks with their outcomes — is at [`_artifact/20260809_action_band_clause_2_supersession_record.md`](../_artifact/20260809_action_band_clause_2_supersession_record.md). Quoting the fallen clause above is not asserting it.
 
 ## What it is NOT
 
@@ -38,7 +52,7 @@ Three clauses, and the third is the ground the other two rest on:
 
 ## Identity / entity boundary
 
-The identity is the form rule — one meaning, one owner file. Its entities are the individual band entries: an action reference, its shape, its cost numeral, and its place in the row.
+The identity is the form rule — one meaning, one owner file. Its entities are the individual band entries: an action reference, its shape, the numeral for what it delivers where it delivers one, its cost numeral, and its place in the row.
 
 ## Provenance
 

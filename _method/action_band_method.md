@@ -4,9 +4,9 @@
 
 ## How that knowledge is applied
 
-1. **Write the inventory before drawing anything.** Six rows, one per action, each `position, action, shape, cost`. `position` is an integer 1–6 and is settled here, once. `cost` is copied from the action table, never chosen.
+1. **Write the inventory before drawing anything.** Six rows, one per action, each `position, action, shape, delivered, cost`. `position` is an integer 1–6 and is settled here, once. `delivered` and `cost` are copied from the action table, never chosen; `delivered` is empty for an act that delivers no quantity of its own.
 
-2. **Check M1 — two marks.** For each entry, count the marks on the control. Exactly two are admitted: the shape and the cost numeral. Any third mark — a name, an effect line, a hover text carrying either — is listed as a defect against that entry. Applying `## Stop rule` below, a defect here is not styled away.
+2. **Check M1 — a shape, its numerals, and no word.** For each entry, count and name the marks on the control. Admitted: the identifying shape, the numeral for what the act delivers, and the cost numeral — and for an act that delivers no quantity of its own, the shape and the cost alone. A word of any kind — a name, an effect line, a hover text carrying either — is a defect against that entry, and so is any further mark. Applying `## Stop rule` below, a defect here is not styled away.
 
 3. **Check M2 — pairwise distinguishability.** Take all 15 pairs of the six shapes and record, for each, whether the two are tellable apart **at the size drawn on screen**. Record the size used. A pair judged at any other size has not been checked.
 

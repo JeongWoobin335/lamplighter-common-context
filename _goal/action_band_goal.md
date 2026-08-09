@@ -7,7 +7,7 @@
 Two aims that only work together:
 
 - **Locating rather than explaining.** The band must be reachable by recognition: at the moment of choosing, the player finds the entry they already have in mind instead of reading the row to discover what is in it. A surface that must be read at every choice charges the player again for something they already learned.
-- **Keeping the marks that do not expire, dropping the one that does.** The shape stays because identifying never stops being needed. The cost stays because it is counted against the turn's capacity every turn. The name goes because its work finishes after the first battle, and once finished it is, in the identity's own words, cost without benefit.
+- **Keeping the marks that do not expire, dropping the one that does.** The shape stays because identifying never stops being needed. The cost stays because it is counted against the turn's capacity every turn, and what the act delivers stays for the same reason — it is counted afresh against a life total every turn. In the corpus's own division, what expires is the explanation, not the quantities. The name goes because its work finishes after the first battle, and once finished it is, in the identity's own words, cost without benefit.
 
 Together they aim at a bottom-of-screen surface whose cost to read is **paid once and then flat** — so that as a playthrough goes on, more of the player's attention is on the announcement they are choosing against and less on the row they are choosing from.
 

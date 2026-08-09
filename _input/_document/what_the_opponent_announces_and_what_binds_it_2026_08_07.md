@@ -44,6 +44,26 @@ worth the price is the judgement being asked.
 A preparation cancelled midway vanishes whole regardless of how many turns had been spent on it; the
 count does not reset and resume.
 
+**What erasure reaches is an act the opponent would perform upon the player, and nothing else.** The
+paragraph above prices erasure and the price is stated wholly in harm: what the erasure removes,
+against what the same capacity would have dealt in the same turn. An act the opponent performs upon
+*itself* — raising its own guard — removes no harm from the player when it is erased, so the
+comparison that decides whether an erasure was worth its cost has no terms in which to be made. The
+judgement the erasing action exists to ask cannot be asked about it.
+
+Left within reach, the consequence is worse than an unpriced purchase. An opponent whose whole
+difficulty is that it wraps itself in guard would be undone by two capacity: erase the guard as it is
+announced and the opponent that is hard to cut is cut exactly as easily as one that never guards,
+which is the same collapse the neighbouring document describes when a self-raised guard is given no
+turn to stand in. An opponent's axis of difficulty is not an axis if one action deletes it, and the
+action that deletes it is then not answering a question but replacing three questions with one.
+
+So a self-directed announcement is announced like any other and honoured like any other, and the
+erasing action does not reach it. Spent against one, the erasing action removes nothing and the
+capacity is gone — which is the same honest loss as cancelling small, and it is told to the player
+where the actions are explained rather than discovered by having paid for it. Nothing else about
+erasure changes: a strike is reached, and a preparation is reached at any point in its count.
+
 ## What the opponent uses to choose its next act
 
 **The opponent walks a fixed order from beginning to end and returns to the beginning when it

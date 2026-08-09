@@ -1,11 +1,11 @@
 ---
 name: ACTION_BAND
-description: Build the six actions as one band of icons along the bottom rather than six labelled cards - write a six-row inventory of position, action, shape and cost before drawing anything, admit exactly two marks per entry (an identifying shape and a cost numeral), then run six checks: two marks, pairwise distinguishability at the size actually drawn, no magnitude in the drawing, one enclosing region rather than six containers, exact costs legible in the same look, and positions held identical across every battle. Use when laying out an action-selection surface, when someone proposes putting names or effect text back on the controls, or when the row is being reordered or boxed. Reports a defect at two-marks, one-region or position-stability and stops rather than repairing it with a returned word, and records where the player learns what an action does - or that the corpus does not settle it - without inventing a place; does not decide what the actions do or cost, and does not place the announcement, the figures or the readouts.
+description: Build the six actions as one band of icons along the bottom rather than six labelled cards - write a six-row inventory of position, action, shape, delivered quantity and cost before drawing anything, admit on each entry an identifying shape, a numeral for what the act delivers and a numeral for what it costs and no word at all (an act delivering no quantity of its own carries the shape and the cost alone), then run six checks: the admitted marks and no word, pairwise distinguishability at the size actually drawn, no magnitude in the drawing, one enclosing region rather than six containers, exact costs legible in the same look, and positions held identical across every battle. Use when laying out an action-selection surface, when someone proposes putting names or effect text back on the controls, or when the row is being reordered or boxed. Reports a defect at marks-and-no-word, one-region or position-stability and stops rather than repairing it with a returned word, and records where the player learns what an action does - or that the corpus does not settle it - without inventing a place; does not decide what the actions do or cost, does not settle how the two numerals are told apart by kind, and does not place the announcement, the figures or the readouts.
 ---
 
 # Action band
 
-Use this skill to build the surface the player chooses from: **one band of icons along the bottom, each with its cost on it and nothing else.** The deliverable is a band inventory with six checks against it, because the claim being built is not a taste — it is that a card explains, a band is reached for, and explanation is needed once while reaching is needed every turn.
+Use this skill to build the surface the player chooses from: **one band of icons along the bottom, each entry carrying a shape and two numerals, and no word — what the act delivers, and what it costs.** The deliverable is a band inventory with six checks against it, because the claim being built is not a taste — it is that a card explains, a band is reached for, and explanation is needed once while reaching is needed every turn.
 
 ## When to use
 
@@ -15,8 +15,8 @@ Use this skill to build the surface the player chooses from: **one band of icons
 
 ## Procedure
 
-1. **Write the inventory first**, before anything is drawn: six rows of `position, action, shape, cost`. Positions are integers 1–6, settled once. Costs are copied from the action table, never chosen.
-2. **M1 — two marks.** Exactly two per entry: the shape and the cost numeral. Any third mark is a defect against that entry.
+1. **Write the inventory first**, before anything is drawn: six rows of `position, action, shape, delivered, cost`. Positions are integers 1–6, settled once. Delivered quantities and costs are copied from the action table, never chosen; `delivered` is empty for an act that delivers no quantity of its own.
+2. **M1 — a shape, its numerals, and no word.** Per entry: the identifying shape, the numeral for what the act delivers, and the cost numeral — or, where the act delivers no quantity of its own, the shape and the cost alone. A word of any kind is a defect against that entry, and so is any further mark.
 3. **M2 — pairwise distinguishability.** All 15 pairs, judged at the size drawn on screen. Record the size; a pair judged at another size is unchecked.
 4. **M3 — no magnitude in the drawing.** No entry larger, heavier or brighter than another, whatever it costs or does. Difference of form passes; difference of amount does not.
 5. **M4 — one region.** One band containing six entries passes. Six containers each holding one entry fails, however neatly aligned.

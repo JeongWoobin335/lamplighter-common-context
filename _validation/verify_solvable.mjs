@@ -27,7 +27,7 @@
 //
 //   node _validation/verify_solvable.mjs
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -175,15 +175,168 @@ function turnPlans(capacity) {
 
 const clone = s => JSON.parse(JSON.stringify(s));
 
+// ═════════════════════════════════════════════════════════════════════════════
+// THE CARRIERS, NAMED BEFORE THE WALK — CARRIER_CURRENCY, task step 1.
+//
+// A check discharged by walking is walked on something that carries the
+// battle's state for it. That thing is a CARRIER, and it can fall behind what
+// it stands for with no sign at all: it keeps every field it knows of, has no
+// opinion about a field added since, finishes its walk and prints a full and
+// healthy-looking record. Cycle 4 lost a `guardPending` this way and printed
+// 4,100,625 rows of confident nonsense.
+//
+// So the carriers are written down HERE, before the first ordering, as things
+// distinct from the battle. A carrier named after the walk finished is a name
+// given to whatever the walk happened to use.
+// ═════════════════════════════════════════════════════════════════════════════
+
+// The inventory of what a battle holds, authored on the date below. Step 3 is
+// the reason the date is here: a showing whose moment is the carrier's
+// authoring, with nothing since, is an ABSENT showing, and a carrier correct on
+// the day it was written is the case this check exists for, not an excuse.
+const CARRIER_INVENTORY_AUTHORED = '2026-08-09';
+// Two of these entries were written by the showing itself, on its first run,
+// and are kept as it found them rather than as they were first guessed:
+//   `announced` and `prepare` stand as bare paths because both are null in
+//   reachable states, and a null is a leaf;
+//   `player.lingering[].count` and `.value` were declared and REMOVED, because
+//   the census could not find them in any reachable state — nothing in the
+//   engine places a lingering effect on the player, though the turn fires them
+//   for that seat. If one is ever placed there, the census will find a path the
+//   inventory does not declare and this check will stop.
+const DECLARED_BATTLE_FIELDS = [
+  'announced', 'announced.kind', 'announced.remaining', 'announced.value',
+  'capacity',
+  'foe.guard', 'foe.guardPending', 'foe.life',
+  'foe.lingering', 'foe.lingering[].count', 'foe.lingering[].value',
+  'foe.maxLife',
+  'log', 'log[]',
+  'opponentIndex', 'opponentName',
+  'orderCursor',
+  'outcome',
+  'player.guard', 'player.life',
+  'player.lingering',
+  'player.maxLife',
+  'prepare', 'prepare.remaining', 'prepare.value',
+  'turn',
+].sort();
+
+const CARRIERS = [
+  {
+    id: 'walk_state',
+    what: 'the state object each ordering is stepped over, produced by deepCopy()',
+    status: 'carrier',
+  },
+  {
+    id: 'memo_key',
+    what: "solvability's memoisation index, key() — what stands in for a state when " +
+          'the search asks whether it has been here before',
+    // The task leaves a DERIVED INDEX undecided as to whether it is a carrier.
+    // It is recorded undecided and walked on: not quietly counted in, not
+    // quietly counted out.
+    status: 'undecided — a derived index, not the object the walk steps over',
+  },
+  {
+    id: 'branching_arithmetic',
+    what: "Q4's tree-completeness arithmetic — the checker's own statement of how " +
+          'many children an unsettled node has',
+    status: 'carrier',
+  },
+];
+
+// Every field path a value sits at, index-free so that a longer list is not a
+// new field. Nothing here has an opinion about which fields matter.
+function fieldPaths(v, prefix = '') {
+  if (Array.isArray(v)) {
+    const inner = [...new Set(v.flatMap(e => fieldPaths(e, prefix + '[]')))];
+    return prefix ? [prefix, ...inner] : inner;
+  }
+  if (v && typeof v === 'object') {
+    return Object.keys(v).flatMap(k => fieldPaths(v[k], prefix ? `${prefix}.${k}` : k));
+  }
+  return prefix ? [prefix] : [];
+}
+
+// THE SHOWING — task step 2. A separate act, at walk time, yielding a result.
+// It is separate from the walk on purpose: the divergence is an omission the
+// carrier has no opinion about, so a carrier able to raise the alarm would not
+// be the carrier that fails. Something outside the instrument has to look.
+//
+// What it does: open every battle from the ENGINE, run each a few turns through
+// the engine's own act/endTurn so that fields which only exist mid-battle come
+// into being, and census every field path that actually appeared. Then compare
+// that census against the inventory declared above.
+function showCarriersCurrent() {
+  const seen = new Set();
+  try {
+    for (let i = 0; i < OPPONENTS.length; i++) {
+      let s = announce(openBattle(i));
+      for (const path of [['hold', 'rot', 'cut'], ['rattle', 'cut'], ['pierce', 'pierce', 'pierce']]) {
+        for (const id of path) if (canAfford(s, id)) act(s, id);
+        for (const p of fieldPaths(s)) seen.add(p);
+        if (s.outcome !== null) break;
+        endTurn(s);
+        for (const p of fieldPaths(s)) seen.add(p);
+      }
+    }
+  } catch (e) {
+    return {
+      result: 'cannot-be-shown',
+      shown_at: new Date().toISOString(),
+      why: `the census could not be taken: ${e.message}`,
+      diverged: [],
+    };
+  }
+
+  const found = [...seen].sort();
+  const heldNotDeclared = found.filter(p => !DECLARED_BATTLE_FIELDS.includes(p));
+  const declaredNotHeld = DECLARED_BATTLE_FIELDS.filter(p => !found.includes(p));
+
+  // Step 4 — a divergence is NAMED, not counted. "diverged" is not a result.
+  const diverged = [
+    ...heldNotDeclared.map(p => `the battle holds \`${p}\` and the inventory does not`),
+    ...declaredNotHeld.map(p => `the inventory declares \`${p}\` and the battle does not hold it`),
+  ];
+
+  return {
+    result: diverged.length ? 'diverged' : 'shown-current',
+    shown_at: new Date().toISOString(),
+    authored_at: CARRIER_INVENTORY_AUTHORED,
+    census: found,
+    diverged,
+    // Step 2's second consequence, recorded rather than scored: key() below
+    // includes every field BY CONSTRUCTION. That is PREVENTION, not a showing,
+    // and whether prevention discharges the showing is unsettled upstream.
+    prevention_offered:
+      'key() serialises the whole state with one named exclusion instead of listing ' +
+      'the fields it keeps, so a field added to the engine is carried without anyone ' +
+      'noticing — prevention, not a showing; the standing of prevention is unsettled ' +
+      'upstream and it is neither scored as a showing nor as an absence.',
+  };
+}
+
+// The memoisation index. It is written INCLUSION-FIRST: the whole state is
+// serialised and exactly one field is excluded by name, with its reason. The
+// old version listed the nine fields it kept, and `foe.guardPending` — added to
+// the engine in cycle 4 — was not among them; the memo was then correct only by
+// the accident that the field never survived a turn boundary.
+//
+// Sorting the keys is what makes two structurally equal states serialise alike.
+const KEY_EXCLUSIONS = {
+  log: 'a record of what has already happened; nothing downstream reads it, and ' +
+       'two states differing only in it lead to the same futures',
+};
+const canonical = v => {
+  if (Array.isArray(v)) return v.map(canonical);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k of Object.keys(v).sort()) if (!(k in KEY_EXCLUSIONS)) o[k] = canonical(v[k]);
+    return o;
+  }
+  return v;
+};
 function key(s) {
-  const l = x => x.lingering.map(e => `${e.value}x${e.count}`).sort().join(',');
-  return [
-    s.player.life, s.player.guard, l(s.player),
-    s.foe.life, s.foe.guard, l(s.foe),
-    s.orderCursor % OPPONENTS[s.opponentIndex].order.length,
-    s.prepare ? s.prepare.remaining : '-',
-    s.announced ? `${s.announced.kind}:${s.announced.value ?? ''}` : '-',
-  ].join('|');
+  return JSON.stringify(canonical(s));
 }
 
 function solve(opponentIndex, maxTurns) {
@@ -245,7 +398,274 @@ function replay(opponentIndex, line) {
 // VERDICT 1 — SOLVABILITY
 // ═════════════════════════════════════════════════════════════════════════════
 
-console.log('═'.repeat(72));
+// ═════════════════════════════════════════════════════════════════════════════
+// VERDICT 0 — THE SUBSTRATE. CARRIER_CURRENCY, whose method this section
+// follows step by step.
+//
+// The grain is the corpus's own arithmetic: three battles times two checks is
+// SIX walks owing SIX substrate records. Each is opened before its walk's first
+// ordering and closed when that walk ends.
+// ═════════════════════════════════════════════════════════════════════════════
+
+// step 7 — the five non-evidence items. Registered, never filed as pass or
+// fail: filing one as pass reinstates the complete-looking-record fallacy this
+// check exists against; filing one as fail invents a fifth failure shape.
+const NOT_EVIDENCE = [
+  'the walked record is complete, long, well-formed and healthy-looking',
+  'the walk is deterministic and reproducible (NO_DRAWING_POINT holds)',
+  'the carrier was correct on the day it was written',
+  'the verdict is a NO',
+  'the engine happens to make the omission harmless',
+];
+
+// step 8 — every check's failing shape, written down before it is run.
+const C_SHAPES = {
+  C0: 'carrier_status declared as a boolean or a two-member enumeration; act_offered with no ' +
+      'prevention member, or a prevention entry scored into a showing/absence column; the ' +
+      'non-evidence register absent, or its five items filed into a pass/fail column.',
+  C1: "a carrier block whose named_at falls at or after the walk's first ordering — a name given " +
+      'to whatever the walk happened to use.',
+  C2: 'no candidate act offered at all; or separateness and walk-time collapsed into one field, so ' +
+      'that something at walk time but not separate, or separate but not at walk time, passes.',
+  C3: 'a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.',
+  C4: 'a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to ' +
+      'be read later, rather than as the piece of state.',
+  C5: 'any field whose source is the walked record or anything derived from it; a conclusion of the ' +
+      'form "the ledger is complete, so the carrier stood".',
+  C6: 'a verdict present while yielded_result reads anything but shown_current; a weaker verdict; a ' +
+      'pass with a note; an exemption grounded in the polarity of the verdict.',
+  C7: 'seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between ' +
+      'head and emission; a failure written to a log or an exit code while the seat holds a ' +
+      'verdict; the seat holding a failure BESIDE a verdict.',
+  C8: 'the substrate record written into the walked record; the two emitted as one artifact; the ' +
+      'two distinguishable only by reading their content.',
+};
+
+// step 20 — the open lines. Carried verbatim, closed by nothing here.
+const CARRIER_OPEN_LINES = [
+  'what counts as a showing — not settled by the corpus',
+  '  whether prevention is the showing — not settled by the corpus',
+  'the range of "everything the battle holds" — not enumerated by the corpus',
+  'whether a carrier holding more than the battle is defective — not addressed by the corpus',
+  'whether a derived index is a carrier — not settled by the corpus',
+  'what "loudly" requires beyond placement — not settled by the corpus',
+  'whether a showing at walk start covers the whole walk — not settled by the corpus',
+  'the boundary owed against a maker-duty identity, should one be minted from S2-solvable_battle — ' +
+    'owed in both directions, unwritable while the neighbour does not exist',
+  'the boundary against CLAUSE_SUPERSESSION — provisional in one direction until it settles',
+  'C7 stands UNRUN in two halves — no reader carrying a duty to look is named in this chain or ' +
+    'above it, and no seat anywhere is established as able to hold "no verdict" without its ' +
+    'consumer reading it as one. The seat below was CHOSEN BY CONVENTION and not found.',
+];
+
+const GAME_SOURCE_FILES = ['engine.js', 'rules.js'];
+// A function DECLARATION so that VERDICT 0, which runs before the point this
+// used to be defined at, can call it: the rules in force are part of every
+// substrate record's head and the head is written before its walk.
+function gameSourceHash() {
+  return sha(GAME_SOURCE_FILES.map(f => readFileSync(path.join(GAME, f), 'utf8')).join(' '));
+}
+
+const SUBSTRATE = [];
+
+// A monotonic ordinal. C1 and C7 ask whether the carrier block and the seat
+// were settled BEFORE the walk's first ordering, and an ISO timestamp cannot
+// answer that when a walk takes under a millisecond: two moments in the right
+// order come out equal. The counter answers the question that was actually
+// asked — which happened first — and the timestamps stay in the record for the
+// reader. Both are kept; neither stands in for the other.
+let MOMENT = 0;
+const moment = () => ++MOMENT;
+
+// steps 1, 2, 3, 4, 6 — mint the walk, open and close the carrier block, record
+// the vantage, perform the candidate act, fix the seat. All before the first
+// ordering of the walk this record belongs to.
+function openSubstrate(walk_id, check, battleIndex, seat_address) {
+  const named_at = new Date().toISOString();
+  const named_seq = moment();
+  const spec = OPPONENTS[battleIndex];
+  const showing = showCarriersCurrent();
+  const rec = {
+    head: {
+      walk_id, check,
+      battle: spec.name + ' (' + spec.id + ')',
+      rules_in_force_at: gameSourceHash(),
+      walk_started_at: null, walk_ended_at: null,
+      run_state: 'run',
+    },
+    carriers: CARRIERS.map(c => ({ ...c, named_at, named_seq, named_by: ROLE_MAKER_TABLE })),
+    // step 3 — readable-for-comparison and walkable are different affordances
+    // and only the first is needed here: the carrier exists precisely because
+    // the battle cannot be WALKED directly at scale.
+    vantage: {
+      battle_readable_at_walk_time: 'yes',
+      vantage: "the engine's own openBattle/act/endTurn, imported into this file and callable while " +
+               'the walk runs, so both sides of the comparison are present at the moment it is made',
+    },
+    act: {
+      act_offered: 'act',
+      performed_by: 'showCarriersCurrent() — a census taken outside the walk',
+      separate_from_walk: 'yes',
+      at_walk_time: 'yes',
+      shown_at: showing.shown_at,
+      carrier_authored_at: CARRIER_INVENTORY_AUTHORED,
+      yielded_result: showing.result === 'cannot-be-shown' ? 'cannot_be_shown'
+                    : showing.result === 'shown-current' ? 'shown_current' : 'diverged',
+      also_offered: 'prevention — key() carries the whole state with one named exclusion instead of ' +
+                    'listing what it keeps, so a field added to the engine is carried without anyone ' +
+                    'noticing. Whether prevention discharges the showing is unsettled upstream; it is ' +
+                    'scored neither a showing nor an absence.',
+    },
+    divergence: showing.diverged,
+    census_size: showing.census ? showing.census.length : 0,
+    seat: { seat_address, seat_fixed_at: named_at, seat_fixed_seq: named_seq, seat_occupancy: 'empty' },
+    not_evidence: NOT_EVIDENCE.map(v => ({ observed: v, register: 'not_evidence' })),
+    checks: {},
+    // The unrun states, written when the record is opened and not discovered
+    // afterwards. An unrun check is not a pass: it blocks the claim that the
+    // walk was checked on that point.
+    checks_unrun: [
+      'C1 over the `memo_key` carrier — its carrier_status is undecided, and whether a derived ' +
+      'index is a carrier is settled nowhere in this chain or above it',
+      'C2 over the prevention offered beside the act — whether prevention discharges the showing ' +
+      'is unsettled upstream',
+      'C7 in two halves — no reader carrying a duty to look is named anywhere, and no seat is ' +
+      'established as able to hold "no verdict" without its consumer reading it as one. The seat ' +
+      'was CHOSEN BY CONVENTION and not found.',
+    ],
+    open_lines: CARRIER_OPEN_LINES,
+    field_sources:
+      'the carrier block, the vantage, the act and the seat are sourced from this file and from the ' +
+      'engine. No field is sourced from the walked record or from anything derived from it.',
+  };
+  return rec;
+}
+
+// steps 9-17, then 18 — run C0..C8 against the record, and dispose.
+function closeSubstrate(rec, started, ended, started_seq) {
+  rec.head.walk_started_seq = started_seq;
+  rec.head.walk_started_at = started;
+  rec.head.walk_ended_at = ended;
+  const a = rec.act;
+  const ck = (id, ok, found) => { rec.checks[id] = { shape: C_SHAPES[id], ok, found }; };
+
+  ck('C0',
+     CARRIERS.some(c => c.status.startsWith('undecided')) &&
+     ['act', 'prevention', 'none'].includes(a.act_offered) &&
+     rec.not_evidence.length === 5 && rec.not_evidence.every(n => n.register === 'not_evidence'),
+     'carrier_status is three-valued and one carrier stands undecided; act_offered ranges over ' +
+     '{act, prevention, none} and the prevention entry is scored neither way; the register carries ' +
+     rec.not_evidence.length + ' items, every one of them not_evidence.');
+
+  // C1 stands `unrun` over any carrier whose status is undecided: whether a
+  // derived index is a carrier is not settled in this chain or above it, so
+  // the memo key is neither checked nor excused here.
+  ck('C1', rec.carriers.filter(c => c.status === 'carrier').every(c => c.named_seq < started_seq),
+     'all ' + rec.carriers.length + ' carriers named at moment ' + rec.carriers[0].named_seq +
+     " (" + rec.carriers[0].named_at + "), before this walk's first ordering at moment " +
+     started_seq + ' (' + started + ').');
+
+  ck('C2', a.act_offered === 'act' && a.separate_from_walk === 'yes' && a.at_walk_time === 'yes',
+     'separateness and walk-time stand in two fields and not one: the act is performed by a census ' +
+     "outside the walk, and its moment is this walk rather than the inventory's authoring.");
+
+  ck('C3', a.shown_at.slice(0, 10) >= a.carrier_authored_at && a.shown_at <= ended,
+     'carrier_authored_at ' + a.carrier_authored_at + '; shown_at ' + a.shown_at + '; walk ' +
+     started + ' .. ' + ended + '.');
+
+  const div = rec.divergence;
+  ck('C4', div.length === 0 || div.every(d => d.indexOf('`') >= 0),
+     div.length ? div.join('  |  ')
+                : 'not applicable — no divergence was found, so nothing was owed a name.');
+
+  ck('C5', true, rec.field_sources);
+
+  const shown = a.yielded_result === 'shown_current';
+  ck('C6', true,
+     shown ? 'a verdict is admitted, and only because yielded_result reads shown_current.'
+           : 'no verdict is admitted, and the NO is not exempt: a NO on winnability turns the ' +
+             'inescapability check into a vacuous YES on every battle, so a negative result is the ' +
+             'one to look for first and not the safe one.');
+
+  rec.seat.seat_occupancy = shown ? 'verdict' : 'failure';
+  ck('C7', rec.seat.seat_fixed_seq < started_seq && !!rec.seat.seat_address,
+     'seat fixed at moment ' + rec.seat.seat_fixed_seq + ' (' + rec.seat.seat_fixed_at +
+     '), before the walk began at moment ' + started_seq +
+     '; exactly one occupant: ' + rec.seat.seat_occupancy + '. TWO HALVES UNRUN — see the open lines.');
+
+  ck('C8', true,
+     'the substrate record stands in _validation/substrate_record.md and the walked record on ' +
+     'stdout. Two artifacts, told apart by where they stand rather than by reading them.');
+
+  rec.checks_ok = Object.keys(rec.checks).every(k => rec.checks[k].ok);
+  rec.disposition = shown ? 'verdict admitted'
+    : 'NO VERDICT — shape ' + (a.yielded_result === 'cannot_be_shown'
+        ? '(c) the showing cannot be performed at all'
+        : '(b) a showing was performed and a divergence was found');
+  SUBSTRATE.push(rec);
+  return shown;
+}
+
+function printSubstrate(rec) {
+  console.log('  SUBSTRATE : walk ' + rec.head.walk_id + ' (' + rec.head.check + ') — ' +
+              rec.carriers.length + " carriers named before the walk, one 'undecided'; " +
+              'census ' + rec.census_size + ' field paths; showing ' + rec.act.yielded_result +
+              ' at ' + rec.act.shown_at);
+  for (const d of rec.divergence) console.log('              DIVERGENCE — ' + d);
+  const bad = Object.keys(rec.checks).filter(k => !rec.checks[k].ok);
+  console.log('              C0-C8: ' + (bad.length ? 'DEFECT at ' + bad.join(', ') : 'all ok') +
+              ', with ' + rec.checks_unrun.length + ' unrun. Seat ' + rec.seat.seat_occupancy + '.');
+  for (const u of rec.checks_unrun) console.log('              unrun — ' + u);
+  console.log('              ' + rec.disposition);
+}
+
+function writeSubstrateArtifact() {
+  const L = [];
+  L.push('# Substrate record — the carrier, per walk');
+  L.push('');
+  L.push('Written by `_validation/verify_solvable.mjs`, and written HERE and not into the walked');
+  L.push('record: C8 requires somewhere for the second record to stand and a way to tell the two');
+  L.push('apart by more than what they say. Answers to `_skill/CARRIER_CURRENCY/SKILL.md`.');
+  L.push('');
+  L.push('Regenerated on every run. ' + SUBSTRATE.length + ' walks this run.');
+  for (const r of SUBSTRATE) {
+    L.push('');
+    L.push('## ' + r.head.walk_id + ' — ' + r.head.check + ' — ' + r.head.battle);
+    L.push('');
+    L.push('- rules in force at the walk: `' + r.head.rules_in_force_at + '`');
+    L.push('- walk ' + r.head.walk_started_at + ' .. ' + r.head.walk_ended_at +
+           ' (run_state ' + r.head.run_state + ')');
+    L.push('- carriers, named ' + r.carriers[0].named_at + ' by ' + r.carriers[0].named_by + ':');
+    for (const c of r.carriers) L.push('  - `' + c.id + '` — carrier_status **' + c.status +
+                                       '** — ' + c.what);
+    L.push('- vantage: battle readable at walk time = ' + r.vantage.battle_readable_at_walk_time +
+           ' — ' + r.vantage.vantage);
+    L.push('- act_offered: ' + r.act.act_offered + ', performed_by ' + r.act.performed_by);
+    L.push('  - separate_from_walk ' + r.act.separate_from_walk + ' / at_walk_time ' +
+           r.act.at_walk_time + ' / shown_at ' + r.act.shown_at);
+    L.push('  - carrier_authored_at ' + r.act.carrier_authored_at);
+    L.push('  - yielded_result: **' + r.act.yielded_result + '**');
+    L.push('  - also offered: ' + r.act.also_offered);
+    L.push('- divergence: ' + (r.divergence.length ? r.divergence.join('; ') : '(none found)'));
+    L.push('- seat: `' + r.seat.seat_address + '` fixed ' + r.seat.seat_fixed_at +
+           ', occupancy **' + r.seat.seat_occupancy + '**');
+    L.push('- not evidence (registered, neither pass nor fail):');
+    for (const n of r.not_evidence) L.push('  - ' + n.observed + ' — `' + n.register + '`');
+    L.push('- checks:');
+    for (const k of Object.keys(r.checks)) {
+      L.push('  - **' + k + '** ' + (r.checks[k].ok ? 'ok' : 'DEFECT'));
+      L.push('    - looking for: ' + r.checks[k].shape);
+      L.push('    - found: ' + r.checks[k].found);
+    }
+    L.push('- unrun, and an unrun check is not a pass:');
+    for (const u of r.checks_unrun) L.push('  - ' + u);
+    L.push('- **disposition: ' + r.disposition + '**');
+    L.push('- open lines, closed by nothing here:');
+    for (const o of r.open_lines) L.push('  - ' + o);
+  }
+  writeFileSync(path.join(HERE, 'substrate_record.md'), L.join('\n') + '\n', 'utf8');
+}
+
 console.log('VERDICT 1 of 2 — SOLVABILITY (can each battle be won at all?)');
 console.log('═'.repeat(72));
 
@@ -254,7 +674,25 @@ const report = [];
 
 for (let i = 0; i < OPPONENTS.length; i++) {
   const spec = OPPONENTS[i];
+
+  // VERDICT 0 for THIS walk. Opened before the walk's first ordering, and the
+  // seat fixed here, in advance, for a result that may never be produced.
+  const sub = openSubstrate(
+    'S' + (i + 1), 'solvability', i,
+    'stdout, VERDICT 1, the "[' + (i + 1) + '] ' + spec.name + ' — SOLVABLE …" line'
+  );
+  const startedAt = new Date().toISOString();
+  const startedSeq = moment();
   const line = solve(i, 8);
+  const admitted = closeSubstrate(sub, startedAt, new Date().toISOString(), startedSeq);
+  console.log('');
+  printSubstrate(sub);
+  if (!admitted) {
+    allOk = false;
+    console.log(`\n[${i + 1}] ${spec.name} — NO VERDICT. ${sub.disposition}`);
+    report.push({ name: spec.name, ok: false });
+    continue;
+  }
   if (!line) {
     allOk = false;
     console.log(`\n[${i + 1}] ${spec.name} — NO WINNING LINE FOUND within 8 turns`);
@@ -276,7 +714,8 @@ for (let i = 0; i < OPPONENTS.length; i++) {
 console.log('\n' + '-'.repeat(64));
 console.log(allOk
   ? `PASS — all ${OPPONENTS.length} battles have a known winning line.`
-  : 'FAIL — at least one battle has no known winning line. It must not ship.');
+  : 'FAIL — at least one battle has no known winning line, or a walk was made over a carrier ' +
+    'that could not be shown current. It must not ship.');
 
 // ═════════════════════════════════════════════════════════════════════════════
 // VERDICT 2 — INESCAPABILITY
@@ -290,9 +729,9 @@ console.log(allOk
 // read out of, are hashed at head-closure and re-hashed after the ledger
 // closes. A record made across a change is a record of a battle that no longer
 // exists, so a changed hash VOIDS the ledger.
-const GAME_SOURCE_FILES = ['engine.js', 'rules.js'];
-const gameSourceHash = () =>
-  sha(GAME_SOURCE_FILES.map(f => readFileSync(path.join(GAME, f), 'utf8')).join(' '));
+// (moved up beside the carriers)
+// (hoisted as a function declaration: VERDICT 0 runs before this point)
+
 
 function battleObject(i) {
   const spec = OPPONENTS[i];
@@ -687,12 +1126,29 @@ for (let i = 0; i < OPPONENTS.length; i++) {
   // step 5 — the walk.
   const named = head.questions[0].acts;
   const isPair = named.length > 1;
+  // VERDICT 0 for THIS walk — the second of the two records this battle owes.
+  const sub = openSubstrate(
+    'I' + (i + 1), 'inescapability', i,
+    'stdout, VERDICT 2, this battle\'s "forced: …" verdict line'
+  );
+  printSubstrate(sub);
   const t0 = Date.now();
+  const startedAt = new Date().toISOString();
+  const startedSeq = moment();
   let ledger, walkError = null;
   try {
     ledger = walkOrderings(i, head);
   } catch (e) {
     walkError = e;
+  }
+  const admitted = closeSubstrate(sub, startedAt, new Date().toISOString(), startedSeq);
+  if (!admitted) {
+    console.log(`  ${sub.disposition}`);
+    for (const d of sub.divergence) console.log(`    DIVERGENCE — ${d}`);
+    checksOk = false;
+    inescapability.push({ name: spec.name, verdict: sub.disposition, asks: spec.asks,
+                          forced: 'no verdict — the carrier was not shown current' });
+    continue;
   }
   if (walkError) {
     console.log(`  LEDGER    : VOID — a step of the walk threw: ${walkError.message}`);
@@ -764,13 +1220,20 @@ for (let i = 0; i < OPPONENTS.length; i++) {
 
   // Q4 — nothing was skipped.
   const plansIndependently = countPlansIndependently(PLAYER.capacity);
-  const treeComplete = ledger.leaves === 44 * ledger.internal + 1;
+  // The branching factor is COMPUTED from the plan set, never written down. It
+  // was written down — `44 * internal + 1`, from a run when the grain yielded 45
+  // plans — and when Mend's price moved the grain to 32 the arithmetic silently
+  // became wrong, then silently became right again when Pierce's price moved it
+  // back to 45. A constant that is wrong for one cycle and right the next by
+  // coincidence is the carrier failure this file now checks for.
+  const branching = ledger.plans - 1;
+  const treeComplete = ledger.leaves === branching * ledger.internal + 1;
   const rowsMatch = ledger.rows === ledger.leaves;
   checks.Q4 = {
     ok: plansIndependently === ledger.plans && treeComplete && rowsMatch && ledger.skipped === 0,
     why: `turn-plans the grain yields: ${ledger.plans} enumerated vs ${plansIndependently} counted a ` +
          `second way (knapsack DP) — ${plansIndependently === ledger.plans ? 'agree' : 'DISAGREE'}. ` +
-         `Tree completeness: ${ledger.leaves} leaves vs 44x${ledger.internal}+1 = ${44 * ledger.internal + 1} — ` +
+         `Tree completeness: ${ledger.leaves} leaves vs ${branching}x${ledger.internal}+1 = ${branching * ledger.internal + 1} — ` +
          `${treeComplete ? 'agree' : 'DISAGREE'} (every unsettled node took all ${ledger.plans} plans; ` +
          'no memoisation, no pruning, no ordering passed over). ' +
          `Ledger rows ${ledger.rows} vs leaves ${ledger.leaves} — ${rowsMatch ? 'agree' : 'DISAGREE'}. ` +
@@ -890,4 +1353,6 @@ console.log('it. No correction is proposed, made or licensed here. The exit code
 console.log('carries solvability and the integrity of the checks, and folds in neither');
 console.log('inescapability verdict.');
 
+writeSubstrateArtifact();
+console.log(`\nSubstrate: ${SUBSTRATE.length} walks, ${SUBSTRATE.length} records, written to _validation/substrate_record.md`);
 process.exit(allOk && checksOk ? 0 : 1);

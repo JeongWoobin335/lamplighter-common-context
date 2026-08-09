@@ -1,4 +1,4 @@
-# Knowledge — what a two-mark, held-still band presupposes
+# Knowledge — what a wordless, held-still band presupposes
 
 *Derived by reading [`_task/action_band_task.md`](../_task/action_band_task.md).*
 
@@ -7,7 +7,7 @@
 - **That the player's need changes over time while the surface does not.** Every step of the task rests on there being a first reading unlike every later one. Dropping the word is right only if the explanation genuinely completes. If an action's behaviour cannot be learned once — if it has a case the player must be reminded of — the word was never surplus and step 7 is refusing something load-bearing.
 - **That finding presupposes a fixed place.** Step 4 is not tidiness. A row whose order changes cannot be found, only read, and reading it is exactly the cost the shapes were meant to remove. Position stability is what makes "needs only to find it" a constant-cost act rather than a search.
 - **That a shape can carry identity without carrying magnitude.** Steps 3 and 6 pull against each other unless this holds: the shapes must differ enough to be told apart, and must not differ in a way that reads as *more* or *less*. What separates them has to be their form, not their weight — because the corpus already settles that a picture may not stand in for a quantity.
-- **That cost is an arithmetic input and the name is not.** This is why exactly one number survives on the control. The costs are counted against a fixed per-turn capacity on every turn of every battle, so they never finish being needed; the name finishes after the first battle. The task's whole two-marks rule is this one distinction applied.
+- **That the numerals are arithmetic inputs and the name is not.** This is why the numbers survive on the control and the word does not. The costs are counted against a fixed per-turn capacity, and what an act delivers is counted against a life total, on every turn of every battle, so neither ever finishes being needed; the name finishes after the first battle. The task's whole shape-and-numerals-and-no-word rule is this one distinction applied.
 - **That the six are a small enough set to be held by shape.** Six entries can be learned as six shapes; the corpus's own reason for stopping at six is that the reading stays legible. A band of twelve would not fail this task's checks and would still fail its purpose — the number is settled elsewhere and this task depends on it.
 
 ## What the corpus does not settle
