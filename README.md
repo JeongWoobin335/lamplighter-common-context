@@ -84,4 +84,4 @@ node _validation/verify_solvable.mjs
 
 ---
 
-NAN 2026 · NHN 게임 AI 해커톤 사전과제
+NHN 게임 AI 해커톤 사전과제
