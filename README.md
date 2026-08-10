@@ -1,217 +1,87 @@
-# Common Context Structure (CCS)
+# 램프지기 — 공용 컨텍스트
 
-**The standard folder structure of a knowledge vault that stores the derivation chain from a concept (Identity) to an executable skill (Skill) as a file-link graph.**
+**게임 「램프지기」가 어떻게 만들어졌는지가 사는 곳입니다.**
 
-Every concept is completed into an executable skill through a five-stage derivation chain, and each stage is recorded as exactly one markdown file with explicit links. A skill is never a file written from someone's head — it is the **terminus of a chain**.
+게임 코드는 여기 없습니다. 여기 있는 것은 **그 코드가 무엇에 답하는가** 입니다.
 
-```
-Identity ──definesGoal──▶ Goal ──requiresTask──▶ Task ──requiresKnowledge──▶ Knowledge ──appliedThrough──▶ Method ──developsSkill──▶ Skill
-(concept)                 (goal)                 (task)                      (knowledge)                   (method)                   (skill)
-```
+**🎮 게임 → [lamplighter](https://github.com/JeongWoobin335/lamplighter)**
+**▶ [지금 플레이](https://jeongwoobin335.github.io/lamplighter/)**
 
 ---
 
-## Conceptual Foundation — the Knowledge–Action Chain (KAC)
+## 지식행동사슬
 
-This repository is the **concrete implementation** of the concepts defined in
-**[The Knowledge–Action Chain (KAC)](https://github.com/sopia19910/Knowledge-Action-Chain)** — an AX execution
-ontology along which validated knowledge is derived into a Skill, compiled into an executable Runtime, and
-verified through action, outcome, review, and feedback:
+게임의 규칙이 먼저 **문서**로 쓰이고, 그 문서에서 **정체성**이 도출되고, 정체성이 여섯 단계를 거쳐
+**스킬**이 됩니다. 코드는 그 스킬을 읽고 나옵니다.
 
 ```
-KAC = ⟨ KC_ext, SDC, R, A, P, Ω, V, F, DC_D(t+1) ⟩
+_input/_document/   코퍼스 — 게임이 무엇인지 서술한 문서 7개 (77 KB)
+        ↓
+_identity/          정체성 32개    "이것은 무엇인가"
+        ↓
+_goal/              무엇을 이루려는가
+_task/              무엇을 해야 하는가
+_knowledge/         무엇을 알아야 하는가
+_method/            어떻게 하는가
+        ↓
+_skill/             에이전트가 읽고 실행하는 명세
 ```
 
-In KAC terms, **CCS (Common Context Structure) is the common operating grammar every domain context must
-follow** — the root precondition of the whole chain (`DC_D = Instantiate(CCS, D)`). This folder structure is
-that grammar made physical. Each KAC element maps onto a concrete part of this structure:
-
-| KAC concept | Realized here as |
-|---|---|
-| **SDC** — Skill Derivation Chain (`Identity → Goal → Task → Knowledge → Method → Skill`) | The five chain folders `_identity/ _goal/ _task/ _knowledge/ _method/` terminating in `_skill/` — one file per stage, linked both ways |
-| **Skill** — a derived capability requirement, not yet execution | `_skill/<name>_skill/SKILL.md` — the canonical, chain-grounded skill definition |
-| **SkillRuntime** — the execution contract that makes a Skill invocable | The deployed callable package produced through the six `_deploy/` stages and landed in the runtime skills registry (entry `SKILL.md` + `_members/`, self-contained, zero dangling links) |
-| **ValidKAC** — segment-by-segment validity gates | `_deploy/_verification/` three-gate AND verdict (masked-byte-identity / package-resolution / registry-callability → PROVEN, land only on PROVEN) — the deployment-side realization of "each segment must be verified" |
-| **Trace / Record** — execution must leave standing records | `_entity/` (the full authoring audit trail of every composite) + `_deploy/_record/` (vault-independent deployment records) |
-| **KC_ext → SDC entry** — validated knowledge enters the chain | The `_input` document corpus consumed by the identity pipeline, which extracts identity candidates and derives their chains |
-| **ActionEvent / OutputObject / OutcomeObject / Review / Feedback / Context Update** | Run-time objects: they occur when deployed skills execute against a **domain context** (`DC_D`), landing under that domain's own runRoot — never inside this canonical structure |
-
-> *A knowledge chain is a path of knowledge; a knowledge–action chain is the path along which knowledge is
-> verified through action.* This structure holds the knowledge-side of that path in verifiable, file-linked
-> form — so that what executes downstream (Runtime, Action, Outcome) always traces back to why it exists.
+매 단계는 **앞 단계의 파일을 읽고 거기서 파생**됩니다. 기억으로 쓰지 않고, 앞 단계가 말하지 않는 것은
+채우지 않고 비워 둡니다.
 
 ---
 
-## Folder Structure
+## 검증기 — 이쪽이 게임을 검사한다
 
+```bash
+node _validation/verify_solvable.mjs
 ```
-Common Context Structure\
-│
-│  ◆ Chain entry (what the structure consumes to begin)
-├── _input\
-│   └── _document\    Supplied readable documents — the corpus        <name>.md
-│                     the identity pipeline consumes.
-│
-│  ◆ Derivation chain (one file per concept in each folder)
-├── _identity\        Concept definitions — the root of everything.   <UPPERCASE_CONCEPT>.md
-├── _goal\            Chain stage 1: goal.                            <concept>_goal.md
-├── _task\            Chain stage 2: task.                            <concept>_task.md
-├── _knowledge\       Chain stage 3: knowledge (criteria).            <concept>_knowledge.md
-├── _method\          Chain stage 4: method (procedure).              <concept>_method.md
-├── _skill\           Chain terminus: canonical skills.               <name>_skill\SKILL.md
-│                     └─ composites also carry edges\<edge>_invocation_skill\SKILL.md
-│                        and, per settled kind, boundaries\ producers\ internals\
-│
-│  ◆ Governance layer (why-level direction, and the binding conditions derived from it)
-├── _principle\       Standing workspace principles -- the deepest
-│                     justifying layer, reused by many rules.        <name>_principle.md
-├── _rule\            The rule-authoring pipeline's stage outputs,
-│   │                 five seats keyed by one rule <topic>:
-│   ├── _principle\      1. justification (cites a standing one)  <topic>_principle.md
-│   ├── _contract\       2. the binding condition itself          <topic>_contract.md
-│   ├── _artifact\       3. the injectable block                  <topic>_artifact.md
-│   ├── _validation\     4. the judgment (one canonical verdict)  <topic>_validation.md
-│   └── _record\         5. the rule's lifecycle ledger           <topic>_record.md
-│
-│  ◆ Composite authoring records (the bundling route's per-stage outputs) + governance-tail outputs
-├── _entity\
-│   ├── _suite\          1. member grouping                <name>_suite.md
-│   ├── _edge\           2. dependency-edge identification <name>_edge.md
-│   ├── _sequence\       3. execution-order composition    <name>_sequence.md
-│   ├── _mode\           4. sync/parallel classification   <name>_mode.md
-│   ├── _sync\           5a. synchronous guarantees        <name>_sync.md
-│   ├── _async\          5b. parallel fan-out/join         <name>_async.md (fork-shaped composites only)
-│   ├── _boundary\       6a. settled perimeter admission   <name>_boundary.md (only when input crosses mid-run)
-│   ├── _producer\       6b. settled emitting position     <unit_name>_producer.md (unit-named, one per adapter row)
-│   ├── _internal\       6c. settled interior transit      <name>_internal.md (only when an outcome is dispatched)
-│   ├── _invocation\     7. generated-caller records       <name>_invocation.md (one per caller kind that fired)
-│   ├── _agent\          8. context assignment             <name>_agent.md
-│   ├── _workflow\       9. workflow assembly              <name>_workflow.md
-│   ├── _composite\     10. sealed interface               <name>_composite.md
-│   ├── _record\         authoring-run state records       <name>_authoring_run.md
-│   │                        + governance lifecycle logs       <subject-key>_governance_record.md
-│   │                        + per-run governance claims       <run-id>_..._claim_record.md
-│   ├── _verification\   governance verdict entities       <run-id>_verification.md (one literal verdict)
-│   ├── _rule\           applied-rule actuals              <bundle>_rule.md
-│   └── _principle\      sealed bundle principles          <bundle>_principle.md (landed only on holds)
-│
-│  ◆ Deployment staging (canonical → runtime registry, 6 stages)
-└── _deploy\
-    ├── _closure\        1. closure confirmation           <stamp>_<skill>_closure.md
-    ├── _baseline\       2. baseline snapshot (container)  …_baseline\ = runtime package + _chain\ + manifest.md
-    ├── _transform\      3. transform (container)          …_transform\<skill>\ = lean registry-bound package
-    ├── _verification\   4. three-gate verification        <stamp>_<skill>_account.md (PROVEN/UNPROVEN)
-    ├── _landing\        5. landing fact                   <stamp>_<skill>_landing.md
-    └── _record\         6. deployment record (vault-side) <stamp>_<skill>_record.md
-```
+
+이 스크립트는 게임 코드를 읽어 두 가지를 판정합니다.
+
+**① 풀림** — 세 전투 각각에 이기는 수순이 존재하는가. 찾으면 **실제로 밟아서 턴별 상태를 출력**합니다.
+정체성 `BATTLE`이 *"만든 사람이 그 수순을 알고 있어야 하며, 모른 채 내보내서는 안 된다"* 고 요구하기
+때문입니다.
+
+**② 불가피성** — 의도한 행동을 **쓰지 않고** 이길 수 있는가. 있으면 그 전투는 자기 질문을 묻지 않는
+것입니다.
+
+두 번째 검사가 **개발 4회차에서 "세 전투가 모두 한 수로 풀린다"** 를 찾아냈습니다. 사람이 지적한 것이
+아닙니다.
+
+**의존은 한 방향입니다** — 이 저장소가 게임을 읽지만, 게임은 이 저장소를 모릅니다. 게임 코드 어디에도
+여기를 참조하는 줄이 없습니다.
 
 ---
 
-## Role of Each Folder
+## 여섯 사이클의 기록
 
-### 1. Chain entry — `_input/`
+`_validation/cycle_002.md` ~ `cycle_006.md` (합계 171 KB). 각 사이클마다 **무엇이 목표였고, 코퍼스가
+어떻게 바뀌었고, 어떤 개념이 승인·거절됐고, 게임의 어느 변경이 어느 스킬에 답하는지, 그리고 무엇이
+추적되지 않는지**가 적혀 있습니다.
 
-What the structure **consumes to begin** — the counterpart to what it produces. An input is named at the boundary, before any internal step: it is what the chain presupposes rather than derives.
-
-| Folder | Role | File contents |
-|---|---|---|
-| `_input/_document/` | The supplied readable-document corpus. The identity pipeline reads it to extract identity candidates, which then enter the derivation chain at `_identity/` | Authored prose meant to be read by a person — distinct from a data file, a runtime record, or executable |
-
-Nothing here is derived by this structure; everything here is handed in from outside it. The folder stands even while empty — the concept is declared (`_identity/INPUT.md`, `_identity/DOCUMENT.md`), so the seat exists before anything occupies it.
-
-### 2. Derivation chain — `_identity` → `_goal` → `_task` → `_knowledge` → `_method`
-
-| Folder | Role | File contents | Chain links |
+| 사이클 | 목표 | 정체성 | 결과 |
 |---|---|---|---|
-| `_identity/` | Declares every concept in the workspace as **one concept = one file**. Every folder, chain, and skill traces back here | Meaning (what it IS / is NOT) · Boundary (fences against neighboring concepts) · Entity Home Pattern (where instances live) · Skill Derivation | `→ definesGoal` |
-| `_goal/` | What the concept aims at | What this concept is trying to achieve | `← definesGoal` / `→ requiresTask` |
-| `_task/` | The action the goal requires | The concrete action needed to reach the goal (stated in steps) | `← requiresTask` / `→ requiresKnowledge` |
-| `_knowledge/` | The judgment criteria the task presupposes | The validity-criteria list — what counts as PASS/FAIL | `← requiresKnowledge` / `→ appliedThrough` |
-| `_method/` | The procedure that applies the knowledge | Numbered procedure steps (including STOP conditions) | `← appliedThrough` / `→ developsSkill` |
-
-### 3. Canonical skills — `_skill/`
-
-| Kind | Location | Contents |
-|---|---|---|
-| Canonical skill | `_skill/<name>_skill/SKILL.md` (folder name == frontmatter `name:`) | An **atomic** skill states its own Procedure; a **composite** skill states its member/edge roster and the sealed interface (INTERFACE / HIDDEN WORKFLOW) |
-| Edge callers | `_skill/<composite>_skill/edges/<edge>_invocation_skill/SKILL.md` | Own the calling behavior between composite members (atomic members stay unchanged): producer→consumer order · finalize-then-read guarantee · value-level bindings · PASS-only gates |
-
-### 4. Governance layer — `_principle/` and `_rule/`
-
-A **principle** justifies; a **rule** binds. The workspace keeps the two apart and derives one from the other: a rule states an enforceable condition that must hold, and it cites the standing principle that explains why the workspace is shaped that way.
-
-| Folder | Role | File contents |
-|---|---|---|
-| `_principle/` | **Standing workspace principles** -- persistent, workspace-level justifications reused by many rules. The deepest layer: a principle derives from nothing else in the workspace | The direction itself: what shaping it orients and why, with no enforceable clause |
-| `_rule/` | The **rule-authoring pipeline's stage-output tree**. Its five subfolders are seats where each authoring stage lands its one output file for one rule `<topic>` -- stage outputs, not storage bins | See the five seats below; every seat file is keyed by the same `<topic>` stem |
-
-| Seat | Stage | What lands there |
-|---|---|---|
-| `_rule/_principle/` | 1. justification | ONE rule's justification -- cites a standing `_principle/` principle by link plus one line of applicability; never a copy of the standing principle's body |
-| `_rule/_contract/` | 2. contract | The binding condition itself (MUST / MUST NOT / STOP) -- that rule's sole truth-source, and where the rule's applicability basis is fixed |
-| `_rule/_artifact/` | 3. artifact | The injectable block -- the exact bytes a governance run byte-copies into a governed target as its `## Binding` section |
-| `_rule/_validation/` | 4. validation | The judgment on the authored rule, carrying exactly one canonical `verdict:` line; a topic counts as settled only when its five seats stand and this verdict reads PASS |
-| `_rule/_record/` | 5. record | That rule's append-only lifecycle ledger -- `AUTHORED` / `INJECTED` / `VIOLATED` / `APPROVED` / `ROLLED_BACK` events, each with an evidence pointer, order of appending being the source of truth |
-
-**Three homes, one word.** "Principle" names three different scopes, and the boundary lines keep them apart: `_principle/` holds the **standing** principle (workspace-level, reused); `_rule/_principle/` holds **one rule's justification** (citing a standing one); `_entity/_principle/` holds a **sealed bundle's** principle (bound to that bundle, not reused). Likewise `_rule/` is the rule's own authoring pipeline, while `_entity/_rule/` records which rules were actually applied to one bundle.
-
-**Why this one layer ships with real files.** Everywhere else this repository is a skeleton -- folders stand empty, because what fills them is a vault's own subject matter and differs from vault to vault. The governance layer is the exception: it is not subject matter but the **operating grammar itself**, the same for every context that adopts this structure. A folder name alone cannot tell an adopter what they are bound to, so `_principle/` and `_rule/` ship with their actual files while the instance folders stay empty.
-
-One shipping adjustment, stated plainly rather than hidden: in a vault, the standing principle files link to the `_identity/` concepts they justify, bind, or fence against (PRINCIPLE, RULE, METHOD, AGENT, CONTEXT, HANDOFF, REASONING, SCRIPT). Those concept definitions belong to the instance layer and are not shipped here, so in this repository those references are carried as plain code-span text rather than as links -- the same de-linking a deployment performs when a provenance target does not travel with the package. Every link that remains in this repository resolves locally, including each rule's link to the standing principle it rests on.
-
-### 5. Composite authoring records — `_entity/`
-
-The per-stage outputs of the skill-bundling route **SUITE→EDGE→SEQUENCE→MODE→SYNC/ASYNC→(BOUNDARY/PRODUCER/INTERNAL settlement)→INVOCATION→AGENT→WORKFLOW→COMPOSITE**, kept in per-type subfolders. Each authored composite leaves one `<name>_<type>.md` file in each subfolder it uses — its complete audit trail. Every entity file carries the `## Links` contract (identity / producedBy / usesSkill / reads / writes / nextSkill / nextInput).
-
-**Settled seats and their callers.** A composite's calling behaviour is never added to an atomic member; it is generated as callers of four kinds, each backed by a settled entity that is proved once and then replayed without re-judging:
-
-| Settled seat | What it settles | Generated callers live at |
-|---|---|---|
-| (none — read off the edge structure) | every dependency edge, plus any parallel group and its join | `_skill/<composite>_skill/edges/` |
-| `_entity/_boundary/` | what may cross the composite's perimeter mid-run, in closed `key: value` admission form, and which member each admitted value enters | `_skill/<composite>_skill/boundaries/` |
-| `_entity/_producer/` | one unit's emitting position — its completed outcomes in the unit's own terms and the destination its emission is carried to, byte-faithfully | `_skill/<composite>_skill/producers/` |
-| `_entity/_internal/` | interior transit — a keyed member's completed outcome partitioned into exclusive routes, each ending at another member or at an exact terminal | `_skill/<composite>_skill/internals/` |
-
-A class that a composite does not need is declared explicitly `none`; an explicit not-required class creates no entity and no placeholder caller. Settlement decides a subject, never a run: the routes are fixed as terms, and moving control across them is the generated caller's own act.
-
-**Governance-tail outputs.** Sealing does not end a run. The route continues through the governance tail, which projects the settled rule population into the sealed skill and every generated caller (each placement standing as a `## Binding` section, making them co-governed), then records what actually applied, renders one machine-grounded verdict, and closes the subject's lifecycle. Its standing outputs also live here:
-
-| Folder | Role | File contents |
-|---|---|---|
-| `_entity/_record/` | Besides authoring-run state, the **governance lifecycle log** per governed subject (`<subject-key>_governance_record.md`, append-only OPEN/CLOSE bookends paired by run identifier) and the per-run **claim record** the verification stage authors | `state-before` / `state-after` from the closed token set `candidate_surface_ready` · `governance_projected` · `governance_verified` · `governance_finalized` — only the last permits use, deployment, or membership |
-| `_entity/_verification/` | The one verdict entity per governance run | Exactly one literal verdict — `holds` · `does not hold` · `needs more` — grounded in a pinned, verdict-free machine account |
-| `_entity/_rule/` | The applied-rule actuals for one bundle | Which rules were placed into which targets, with the ledger evidence pointers that prove each placement |
-| `_entity/_principle/` | The sealed bundle principle | The standing principles the bundle's applied rules rest on — landed here only on a literal `holds`, and only from an already-staged, containment-proven file |
-
-### 6. Deployment staging — `_deploy/`
-
-The six stages that export a canonical skill to the runtime registry. **Landing (stage 5) happens only when verification (stage 4) reads PROVEN.**
-
-| Stage | Folder | What it does |
-|---|---|---|
-| 1 | `_closure/` | Enumerate and confirm the skill's runtime dependency set (SKILL.md→SKILL.md) to its fixed point |
-| 2 | `_baseline/` | Self-contained baseline snapshot — runtime package + derivation chain (`_chain/`) + `manifest.md`, links re-anchored |
-| 3 | `_transform/` | The lean registry-bound package — runtime links kept, provenance links de-linked to plain text (zero dangling) |
-| 4 | `_verification/` | Three-gate AND verdict: masked-byte-identity / package-resolution / registry-callability → PROVEN/UNPROVEN |
-| 5 | `_landing/` | The minimal fact of what was copied to the registry, only on PROVEN (status CALLABLE) |
-| 6 | `_record/` | The vault-side standing record of the deployment event — never placed inside the registry (vault-independent) |
+| 1 | 코퍼스 → 게임 | 20 | 게임이 "공책" 같음 |
+| 2 | 캐릭터·HP바 | 23 | **코퍼스가 금지하고 있었음 — 문서를 먼저 고침** |
+| 3 | 숫자 두 개 · 한국어 | 24 | 개념 게이트 첫 거절 · 폰트 조용한 대체 발견 |
+| 4 | 읽을 수 있게 | 28 | **전투가 정답을 강제하지 않음을 증명** |
+| 5 | 이월 5건 | 31 | 4건 해결 · 빠진 도구를 스스로 만듦 |
+| 6 | 행동 하나 삭제 | 32 | **세 전투 모두 질문을 강제** |
 
 ---
 
-## Design Principles
+## 미해결로 남아 있는 것
 
-1. **No folder exists without a concept** — every folder name matches a backing `_identity/<UPPERCASE>.md` exactly. To create a folder, define the concept first.
-2. **A skill is the terminus of a chain** — a skill is generated only after Identity→Goal→Task→Knowledge→Method has been built forward.
-3. **Canonical and copies are separated** — this structure holds canonicals only. Executable copies leave through the six `_deploy` stages into the runtime registry, and domain run outputs land under a separate runRoot, never written back into the canonical vault.
-4. **Every link is verified** — chain, member, caller, and governance links are kept at zero dangling, in a vault built on this structure and in this repository alike. Where a target does not travel with what ships (an instance-layer `_identity/` concept referenced by a shipped principle), the reference is carried as plain text instead of as a link, never as a link that cannot resolve.
+정직한 기록이 이 방법의 산물이므로 함께 둡니다.
 
-## Naming Laws
-
-- Leading `_` = **folder marker** — never used in a file name (no exceptions)
-- Folder name ↔ backing `_identity/<UPPERCASE>.md` must match exactly
-- Skill folders are `<name>_skill`, and the folder name == the frontmatter `name:` field
-- Direct `_deploy` stage artifacts are named `<stamp>_<source_skill>_<stage>.md` (baseline/transform are container folders)
+- **`CANCELLATION` 정체성이 게임에 대응물을 잃었습니다.** 정체성 전체를 퇴역시키는 도구가 아직 없어서,
+  강제로 밀어붙이지 않고 기록만 했습니다
+- **`기움`이 어떤 질문도 묻지 않습니다.** 상대 설정 504개를 확인했고 구조적으로 `버팀`에 밀립니다
+- **정체성 32개 중 11개가 봉인된 순서 체인 밖에 있습니다**
+- **승인 검사 C1이 네 군데에서 실패 중**입니다
 
 ---
 
-> This repository is the **structural skeleton** of CCS, shipped together with its governance layer (`_principle/` and `_rule/`) in full. For the full specification of the living reference implementation (102 concepts · 98 completed chains · 112 canonical skills · 15 composites · 4 deployed runs, as of 2026-07-07), see `common_context_folder_structure_0.0.2.md`.
+NAN 2026 · NHN 게임 AI 해커톤 사전과제

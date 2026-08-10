@@ -9,19 +9,19 @@ Regenerated on every run. 6 walks this run.
 ## S1 — solvability — The One That Repeats (repeats)
 
 - rules in force at the walk: `fcf4f6aa73291e93`
-- walk 2026-08-09T18:02:47.519Z .. 2026-08-09T18:02:47.544Z (run_state run)
-- carriers, named 2026-08-09T18:02:47.516Z by maker — head table:
+- walk 2026-08-09T18:10:32.208Z .. 2026-08-09T18:10:32.234Z (run_state run)
+- carriers, named 2026-08-09T18:10:32.204Z by maker — head table:
   - `walk_state` — carrier_status **carrier** — the state object each ordering is stepped over, produced by deepCopy()
   - `memo_key` — carrier_status **undecided — a derived index, not the object the walk steps over** — solvability's memoisation index, key() — what stands in for a state when the search asks whether it has been here before
   - `branching_arithmetic` — carrier_status **carrier** — Q4's tree-completeness arithmetic — the checker's own statement of how many children an unsettled node has
 - vantage: battle readable at walk time = yes — the engine's own openBattle/act/endTurn, imported into this file and callable while the walk runs, so both sides of the comparison are present at the moment it is made
 - act_offered: act, performed_by showCarriersCurrent() — a census taken outside the walk
-  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:02:47.519Z
+  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:10:32.207Z
   - carrier_authored_at 2026-08-10
   - yielded_result: **shown_current**
   - also offered: prevention — key() carries the whole state with one named exclusion instead of listing what it keeps, so a field added to the engine is carried without anyone noticing. Whether prevention discharges the showing is unsettled upstream; it is scored neither a showing nor an absence.
 - divergence: (none found)
-- seat: `stdout, VERDICT 1, the "[1] The One That Repeats — SOLVABLE …" line` fixed 2026-08-09T18:02:47.516Z, occupancy **verdict**
+- seat: `stdout, VERDICT 1, the "[1] The One That Repeats — SOLVABLE …" line` fixed 2026-08-09T18:10:32.204Z, occupancy **verdict**
 - not evidence (registered, neither pass nor fail):
   - the walked record is complete, long, well-formed and healthy-looking — `not_evidence`
   - the walk is deterministic and reproducible (NO_DRAWING_POINT holds) — `not_evidence`
@@ -34,13 +34,13 @@ Regenerated on every run. 6 walks this run.
     - found: carrier_status is three-valued and one carrier stands undecided; act_offered ranges over {act, prevention, none} and the prevention entry is scored neither way; the register carries 5 items, every one of them not_evidence.
   - **C1** ok
     - looking for: a carrier block whose named_at falls at or after the walk's first ordering — a name given to whatever the walk happened to use.
-    - found: all 3 carriers named at moment 1 (2026-08-09T18:02:47.516Z), before this walk's first ordering at moment 2 (2026-08-09T18:02:47.519Z).
+    - found: all 3 carriers named at moment 1 (2026-08-09T18:10:32.204Z), before this walk's first ordering at moment 2 (2026-08-09T18:10:32.208Z).
   - **C2** ok
     - looking for: no candidate act offered at all; or separateness and walk-time collapsed into one field, so that something at walk time but not separate, or separate but not at walk time, passes.
     - found: separateness and walk-time stand in two fields and not one: the act is performed by a census outside the walk, and its moment is this walk rather than the inventory's authoring.
   - **C3** DEFECT
     - looking for: a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.
-    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:02:47.519Z; walk 2026-08-09T18:02:47.519Z .. 2026-08-09T18:02:47.544Z.
+    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:10:32.207Z; walk 2026-08-09T18:10:32.208Z .. 2026-08-09T18:10:32.234Z.
   - **C4** ok
     - looking for: a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to be read later, rather than as the piece of state.
     - found: not applicable — no divergence was found, so nothing was owed a name.
@@ -52,7 +52,7 @@ Regenerated on every run. 6 walks this run.
     - found: a verdict is admitted, and only because yielded_result reads shown_current.
   - **C7** ok
     - looking for: seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between head and emission; a failure written to a log or an exit code while the seat holds a verdict; the seat holding a failure BESIDE a verdict.
-    - found: seat fixed at moment 1 (2026-08-09T18:02:47.516Z), before the walk began at moment 2; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
+    - found: seat fixed at moment 1 (2026-08-09T18:10:32.204Z), before the walk began at moment 2; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
   - **C8** ok
     - looking for: the substrate record written into the walked record; the two emitted as one artifact; the two distinguishable only by reading their content.
     - found: the substrate record stands in _validation/substrate_record.md and the walked record on stdout. Two artifacts, told apart by where they stand rather than by reading them.
@@ -76,19 +76,19 @@ Regenerated on every run. 6 walks this run.
 ## S2 — solvability — The One That Winds Up (winds_up)
 
 - rules in force at the walk: `fcf4f6aa73291e93`
-- walk 2026-08-09T18:02:47.547Z .. 2026-08-09T18:02:47.565Z (run_state run)
-- carriers, named 2026-08-09T18:02:47.546Z by maker — head table:
+- walk 2026-08-09T18:10:32.236Z .. 2026-08-09T18:10:32.254Z (run_state run)
+- carriers, named 2026-08-09T18:10:32.235Z by maker — head table:
   - `walk_state` — carrier_status **carrier** — the state object each ordering is stepped over, produced by deepCopy()
   - `memo_key` — carrier_status **undecided — a derived index, not the object the walk steps over** — solvability's memoisation index, key() — what stands in for a state when the search asks whether it has been here before
   - `branching_arithmetic` — carrier_status **carrier** — Q4's tree-completeness arithmetic — the checker's own statement of how many children an unsettled node has
 - vantage: battle readable at walk time = yes — the engine's own openBattle/act/endTurn, imported into this file and callable while the walk runs, so both sides of the comparison are present at the moment it is made
 - act_offered: act, performed_by showCarriersCurrent() — a census taken outside the walk
-  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:02:47.546Z
+  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:10:32.235Z
   - carrier_authored_at 2026-08-10
   - yielded_result: **shown_current**
   - also offered: prevention — key() carries the whole state with one named exclusion instead of listing what it keeps, so a field added to the engine is carried without anyone noticing. Whether prevention discharges the showing is unsettled upstream; it is scored neither a showing nor an absence.
 - divergence: (none found)
-- seat: `stdout, VERDICT 1, the "[2] The One That Winds Up — SOLVABLE …" line` fixed 2026-08-09T18:02:47.546Z, occupancy **verdict**
+- seat: `stdout, VERDICT 1, the "[2] The One That Winds Up — SOLVABLE …" line` fixed 2026-08-09T18:10:32.235Z, occupancy **verdict**
 - not evidence (registered, neither pass nor fail):
   - the walked record is complete, long, well-formed and healthy-looking — `not_evidence`
   - the walk is deterministic and reproducible (NO_DRAWING_POINT holds) — `not_evidence`
@@ -101,13 +101,13 @@ Regenerated on every run. 6 walks this run.
     - found: carrier_status is three-valued and one carrier stands undecided; act_offered ranges over {act, prevention, none} and the prevention entry is scored neither way; the register carries 5 items, every one of them not_evidence.
   - **C1** ok
     - looking for: a carrier block whose named_at falls at or after the walk's first ordering — a name given to whatever the walk happened to use.
-    - found: all 3 carriers named at moment 3 (2026-08-09T18:02:47.546Z), before this walk's first ordering at moment 4 (2026-08-09T18:02:47.547Z).
+    - found: all 3 carriers named at moment 3 (2026-08-09T18:10:32.235Z), before this walk's first ordering at moment 4 (2026-08-09T18:10:32.236Z).
   - **C2** ok
     - looking for: no candidate act offered at all; or separateness and walk-time collapsed into one field, so that something at walk time but not separate, or separate but not at walk time, passes.
     - found: separateness and walk-time stand in two fields and not one: the act is performed by a census outside the walk, and its moment is this walk rather than the inventory's authoring.
   - **C3** DEFECT
     - looking for: a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.
-    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:02:47.546Z; walk 2026-08-09T18:02:47.547Z .. 2026-08-09T18:02:47.565Z.
+    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:10:32.235Z; walk 2026-08-09T18:10:32.236Z .. 2026-08-09T18:10:32.254Z.
   - **C4** ok
     - looking for: a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to be read later, rather than as the piece of state.
     - found: not applicable — no divergence was found, so nothing was owed a name.
@@ -119,7 +119,7 @@ Regenerated on every run. 6 walks this run.
     - found: a verdict is admitted, and only because yielded_result reads shown_current.
   - **C7** ok
     - looking for: seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between head and emission; a failure written to a log or an exit code while the seat holds a verdict; the seat holding a failure BESIDE a verdict.
-    - found: seat fixed at moment 3 (2026-08-09T18:02:47.546Z), before the walk began at moment 4; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
+    - found: seat fixed at moment 3 (2026-08-09T18:10:32.235Z), before the walk began at moment 4; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
   - **C8** ok
     - looking for: the substrate record written into the walked record; the two emitted as one artifact; the two distinguishable only by reading their content.
     - found: the substrate record stands in _validation/substrate_record.md and the walked record on stdout. Two artifacts, told apart by where they stand rather than by reading them.
@@ -143,19 +143,19 @@ Regenerated on every run. 6 walks this run.
 ## S3 — solvability — The One That Wraps Itself (wraps)
 
 - rules in force at the walk: `fcf4f6aa73291e93`
-- walk 2026-08-09T18:02:47.566Z .. 2026-08-09T18:02:47.612Z (run_state run)
-- carriers, named 2026-08-09T18:02:47.565Z by maker — head table:
+- walk 2026-08-09T18:10:32.255Z .. 2026-08-09T18:10:32.296Z (run_state run)
+- carriers, named 2026-08-09T18:10:32.254Z by maker — head table:
   - `walk_state` — carrier_status **carrier** — the state object each ordering is stepped over, produced by deepCopy()
   - `memo_key` — carrier_status **undecided — a derived index, not the object the walk steps over** — solvability's memoisation index, key() — what stands in for a state when the search asks whether it has been here before
   - `branching_arithmetic` — carrier_status **carrier** — Q4's tree-completeness arithmetic — the checker's own statement of how many children an unsettled node has
 - vantage: battle readable at walk time = yes — the engine's own openBattle/act/endTurn, imported into this file and callable while the walk runs, so both sides of the comparison are present at the moment it is made
 - act_offered: act, performed_by showCarriersCurrent() — a census taken outside the walk
-  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:02:47.566Z
+  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:10:32.254Z
   - carrier_authored_at 2026-08-10
   - yielded_result: **shown_current**
   - also offered: prevention — key() carries the whole state with one named exclusion instead of listing what it keeps, so a field added to the engine is carried without anyone noticing. Whether prevention discharges the showing is unsettled upstream; it is scored neither a showing nor an absence.
 - divergence: (none found)
-- seat: `stdout, VERDICT 1, the "[3] The One That Wraps Itself — SOLVABLE …" line` fixed 2026-08-09T18:02:47.565Z, occupancy **verdict**
+- seat: `stdout, VERDICT 1, the "[3] The One That Wraps Itself — SOLVABLE …" line` fixed 2026-08-09T18:10:32.254Z, occupancy **verdict**
 - not evidence (registered, neither pass nor fail):
   - the walked record is complete, long, well-formed and healthy-looking — `not_evidence`
   - the walk is deterministic and reproducible (NO_DRAWING_POINT holds) — `not_evidence`
@@ -168,13 +168,13 @@ Regenerated on every run. 6 walks this run.
     - found: carrier_status is three-valued and one carrier stands undecided; act_offered ranges over {act, prevention, none} and the prevention entry is scored neither way; the register carries 5 items, every one of them not_evidence.
   - **C1** ok
     - looking for: a carrier block whose named_at falls at or after the walk's first ordering — a name given to whatever the walk happened to use.
-    - found: all 3 carriers named at moment 5 (2026-08-09T18:02:47.565Z), before this walk's first ordering at moment 6 (2026-08-09T18:02:47.566Z).
+    - found: all 3 carriers named at moment 5 (2026-08-09T18:10:32.254Z), before this walk's first ordering at moment 6 (2026-08-09T18:10:32.255Z).
   - **C2** ok
     - looking for: no candidate act offered at all; or separateness and walk-time collapsed into one field, so that something at walk time but not separate, or separate but not at walk time, passes.
     - found: separateness and walk-time stand in two fields and not one: the act is performed by a census outside the walk, and its moment is this walk rather than the inventory's authoring.
   - **C3** DEFECT
     - looking for: a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.
-    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:02:47.566Z; walk 2026-08-09T18:02:47.566Z .. 2026-08-09T18:02:47.612Z.
+    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:10:32.254Z; walk 2026-08-09T18:10:32.255Z .. 2026-08-09T18:10:32.296Z.
   - **C4** ok
     - looking for: a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to be read later, rather than as the piece of state.
     - found: not applicable — no divergence was found, so nothing was owed a name.
@@ -186,7 +186,7 @@ Regenerated on every run. 6 walks this run.
     - found: a verdict is admitted, and only because yielded_result reads shown_current.
   - **C7** ok
     - looking for: seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between head and emission; a failure written to a log or an exit code while the seat holds a verdict; the seat holding a failure BESIDE a verdict.
-    - found: seat fixed at moment 5 (2026-08-09T18:02:47.565Z), before the walk began at moment 6; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
+    - found: seat fixed at moment 5 (2026-08-09T18:10:32.254Z), before the walk began at moment 6; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
   - **C8** ok
     - looking for: the substrate record written into the walked record; the two emitted as one artifact; the two distinguishable only by reading their content.
     - found: the substrate record stands in _validation/substrate_record.md and the walked record on stdout. Two artifacts, told apart by where they stand rather than by reading them.
@@ -210,19 +210,19 @@ Regenerated on every run. 6 walks this run.
 ## I1 — inescapability — The One That Repeats (repeats)
 
 - rules in force at the walk: `fcf4f6aa73291e93`
-- walk 2026-08-09T18:02:47.615Z .. 2026-08-09T18:02:52.262Z (run_state run)
-- carriers, named 2026-08-09T18:02:47.614Z by maker — head table:
+- walk 2026-08-09T18:10:32.298Z .. 2026-08-09T18:10:36.769Z (run_state run)
+- carriers, named 2026-08-09T18:10:32.297Z by maker — head table:
   - `walk_state` — carrier_status **carrier** — the state object each ordering is stepped over, produced by deepCopy()
   - `memo_key` — carrier_status **undecided — a derived index, not the object the walk steps over** — solvability's memoisation index, key() — what stands in for a state when the search asks whether it has been here before
   - `branching_arithmetic` — carrier_status **carrier** — Q4's tree-completeness arithmetic — the checker's own statement of how many children an unsettled node has
 - vantage: battle readable at walk time = yes — the engine's own openBattle/act/endTurn, imported into this file and callable while the walk runs, so both sides of the comparison are present at the moment it is made
 - act_offered: act, performed_by showCarriersCurrent() — a census taken outside the walk
-  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:02:47.615Z
+  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:10:32.298Z
   - carrier_authored_at 2026-08-10
   - yielded_result: **shown_current**
   - also offered: prevention — key() carries the whole state with one named exclusion instead of listing what it keeps, so a field added to the engine is carried without anyone noticing. Whether prevention discharges the showing is unsettled upstream; it is scored neither a showing nor an absence.
 - divergence: (none found)
-- seat: `stdout, VERDICT 2, this battle's "forced: …" verdict line` fixed 2026-08-09T18:02:47.614Z, occupancy **verdict**
+- seat: `stdout, VERDICT 2, this battle's "forced: …" verdict line` fixed 2026-08-09T18:10:32.297Z, occupancy **verdict**
 - not evidence (registered, neither pass nor fail):
   - the walked record is complete, long, well-formed and healthy-looking — `not_evidence`
   - the walk is deterministic and reproducible (NO_DRAWING_POINT holds) — `not_evidence`
@@ -235,13 +235,13 @@ Regenerated on every run. 6 walks this run.
     - found: carrier_status is three-valued and one carrier stands undecided; act_offered ranges over {act, prevention, none} and the prevention entry is scored neither way; the register carries 5 items, every one of them not_evidence.
   - **C1** ok
     - looking for: a carrier block whose named_at falls at or after the walk's first ordering — a name given to whatever the walk happened to use.
-    - found: all 3 carriers named at moment 7 (2026-08-09T18:02:47.614Z), before this walk's first ordering at moment 8 (2026-08-09T18:02:47.615Z).
+    - found: all 3 carriers named at moment 7 (2026-08-09T18:10:32.297Z), before this walk's first ordering at moment 8 (2026-08-09T18:10:32.298Z).
   - **C2** ok
     - looking for: no candidate act offered at all; or separateness and walk-time collapsed into one field, so that something at walk time but not separate, or separate but not at walk time, passes.
     - found: separateness and walk-time stand in two fields and not one: the act is performed by a census outside the walk, and its moment is this walk rather than the inventory's authoring.
   - **C3** DEFECT
     - looking for: a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.
-    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:02:47.615Z; walk 2026-08-09T18:02:47.615Z .. 2026-08-09T18:02:52.262Z.
+    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:10:32.298Z; walk 2026-08-09T18:10:32.298Z .. 2026-08-09T18:10:36.769Z.
   - **C4** ok
     - looking for: a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to be read later, rather than as the piece of state.
     - found: not applicable — no divergence was found, so nothing was owed a name.
@@ -253,7 +253,7 @@ Regenerated on every run. 6 walks this run.
     - found: a verdict is admitted, and only because yielded_result reads shown_current.
   - **C7** ok
     - looking for: seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between head and emission; a failure written to a log or an exit code while the seat holds a verdict; the seat holding a failure BESIDE a verdict.
-    - found: seat fixed at moment 7 (2026-08-09T18:02:47.614Z), before the walk began at moment 8; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
+    - found: seat fixed at moment 7 (2026-08-09T18:10:32.297Z), before the walk began at moment 8; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
   - **C8** ok
     - looking for: the substrate record written into the walked record; the two emitted as one artifact; the two distinguishable only by reading their content.
     - found: the substrate record stands in _validation/substrate_record.md and the walked record on stdout. Two artifacts, told apart by where they stand rather than by reading them.
@@ -277,19 +277,19 @@ Regenerated on every run. 6 walks this run.
 ## I2 — inescapability — The One That Winds Up (winds_up)
 
 - rules in force at the walk: `fcf4f6aa73291e93`
-- walk 2026-08-09T18:02:52.319Z .. 2026-08-09T18:02:56.158Z (run_state run)
-- carriers, named 2026-08-09T18:02:52.316Z by maker — head table:
+- walk 2026-08-09T18:10:36.823Z .. 2026-08-09T18:10:40.771Z (run_state run)
+- carriers, named 2026-08-09T18:10:36.822Z by maker — head table:
   - `walk_state` — carrier_status **carrier** — the state object each ordering is stepped over, produced by deepCopy()
   - `memo_key` — carrier_status **undecided — a derived index, not the object the walk steps over** — solvability's memoisation index, key() — what stands in for a state when the search asks whether it has been here before
   - `branching_arithmetic` — carrier_status **carrier** — Q4's tree-completeness arithmetic — the checker's own statement of how many children an unsettled node has
 - vantage: battle readable at walk time = yes — the engine's own openBattle/act/endTurn, imported into this file and callable while the walk runs, so both sides of the comparison are present at the moment it is made
 - act_offered: act, performed_by showCarriersCurrent() — a census taken outside the walk
-  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:02:52.317Z
+  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:10:36.822Z
   - carrier_authored_at 2026-08-10
   - yielded_result: **shown_current**
   - also offered: prevention — key() carries the whole state with one named exclusion instead of listing what it keeps, so a field added to the engine is carried without anyone noticing. Whether prevention discharges the showing is unsettled upstream; it is scored neither a showing nor an absence.
 - divergence: (none found)
-- seat: `stdout, VERDICT 2, this battle's "forced: …" verdict line` fixed 2026-08-09T18:02:52.316Z, occupancy **verdict**
+- seat: `stdout, VERDICT 2, this battle's "forced: …" verdict line` fixed 2026-08-09T18:10:36.822Z, occupancy **verdict**
 - not evidence (registered, neither pass nor fail):
   - the walked record is complete, long, well-formed and healthy-looking — `not_evidence`
   - the walk is deterministic and reproducible (NO_DRAWING_POINT holds) — `not_evidence`
@@ -302,13 +302,13 @@ Regenerated on every run. 6 walks this run.
     - found: carrier_status is three-valued and one carrier stands undecided; act_offered ranges over {act, prevention, none} and the prevention entry is scored neither way; the register carries 5 items, every one of them not_evidence.
   - **C1** ok
     - looking for: a carrier block whose named_at falls at or after the walk's first ordering — a name given to whatever the walk happened to use.
-    - found: all 3 carriers named at moment 9 (2026-08-09T18:02:52.316Z), before this walk's first ordering at moment 10 (2026-08-09T18:02:52.319Z).
+    - found: all 3 carriers named at moment 9 (2026-08-09T18:10:36.822Z), before this walk's first ordering at moment 10 (2026-08-09T18:10:36.823Z).
   - **C2** ok
     - looking for: no candidate act offered at all; or separateness and walk-time collapsed into one field, so that something at walk time but not separate, or separate but not at walk time, passes.
     - found: separateness and walk-time stand in two fields and not one: the act is performed by a census outside the walk, and its moment is this walk rather than the inventory's authoring.
   - **C3** DEFECT
     - looking for: a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.
-    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:02:52.317Z; walk 2026-08-09T18:02:52.319Z .. 2026-08-09T18:02:56.158Z.
+    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:10:36.822Z; walk 2026-08-09T18:10:36.823Z .. 2026-08-09T18:10:40.771Z.
   - **C4** ok
     - looking for: a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to be read later, rather than as the piece of state.
     - found: not applicable — no divergence was found, so nothing was owed a name.
@@ -320,7 +320,7 @@ Regenerated on every run. 6 walks this run.
     - found: a verdict is admitted, and only because yielded_result reads shown_current.
   - **C7** ok
     - looking for: seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between head and emission; a failure written to a log or an exit code while the seat holds a verdict; the seat holding a failure BESIDE a verdict.
-    - found: seat fixed at moment 9 (2026-08-09T18:02:52.316Z), before the walk began at moment 10; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
+    - found: seat fixed at moment 9 (2026-08-09T18:10:36.822Z), before the walk began at moment 10; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
   - **C8** ok
     - looking for: the substrate record written into the walked record; the two emitted as one artifact; the two distinguishable only by reading their content.
     - found: the substrate record stands in _validation/substrate_record.md and the walked record on stdout. Two artifacts, told apart by where they stand rather than by reading them.
@@ -344,19 +344,19 @@ Regenerated on every run. 6 walks this run.
 ## I3 — inescapability — The One That Wraps Itself (wraps)
 
 - rules in force at the walk: `fcf4f6aa73291e93`
-- walk 2026-08-09T18:02:56.193Z .. 2026-08-09T18:03:01.588Z (run_state run)
-- carriers, named 2026-08-09T18:02:56.192Z by maker — head table:
+- walk 2026-08-09T18:10:40.812Z .. 2026-08-09T18:10:46.281Z (run_state run)
+- carriers, named 2026-08-09T18:10:40.811Z by maker — head table:
   - `walk_state` — carrier_status **carrier** — the state object each ordering is stepped over, produced by deepCopy()
   - `memo_key` — carrier_status **undecided — a derived index, not the object the walk steps over** — solvability's memoisation index, key() — what stands in for a state when the search asks whether it has been here before
   - `branching_arithmetic` — carrier_status **carrier** — Q4's tree-completeness arithmetic — the checker's own statement of how many children an unsettled node has
 - vantage: battle readable at walk time = yes — the engine's own openBattle/act/endTurn, imported into this file and callable while the walk runs, so both sides of the comparison are present at the moment it is made
 - act_offered: act, performed_by showCarriersCurrent() — a census taken outside the walk
-  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:02:56.192Z
+  - separate_from_walk yes / at_walk_time yes / shown_at 2026-08-09T18:10:40.812Z
   - carrier_authored_at 2026-08-10
   - yielded_result: **shown_current**
   - also offered: prevention — key() carries the whole state with one named exclusion instead of listing what it keeps, so a field added to the engine is carried without anyone noticing. Whether prevention discharges the showing is unsettled upstream; it is scored neither a showing nor an absence.
 - divergence: (none found)
-- seat: `stdout, VERDICT 2, this battle's "forced: …" verdict line` fixed 2026-08-09T18:02:56.192Z, occupancy **verdict**
+- seat: `stdout, VERDICT 2, this battle's "forced: …" verdict line` fixed 2026-08-09T18:10:40.811Z, occupancy **verdict**
 - not evidence (registered, neither pass nor fail):
   - the walked record is complete, long, well-formed and healthy-looking — `not_evidence`
   - the walk is deterministic and reproducible (NO_DRAWING_POINT holds) — `not_evidence`
@@ -369,13 +369,13 @@ Regenerated on every run. 6 walks this run.
     - found: carrier_status is three-valued and one carrier stands undecided; act_offered ranges over {act, prevention, none} and the prevention entry is scored neither way; the register carries 5 items, every one of them not_evidence.
   - **C1** ok
     - looking for: a carrier block whose named_at falls at or after the walk's first ordering — a name given to whatever the walk happened to use.
-    - found: all 3 carriers named at moment 11 (2026-08-09T18:02:56.192Z), before this walk's first ordering at moment 12 (2026-08-09T18:02:56.193Z).
+    - found: all 3 carriers named at moment 11 (2026-08-09T18:10:40.811Z), before this walk's first ordering at moment 12 (2026-08-09T18:10:40.812Z).
   - **C2** ok
     - looking for: no candidate act offered at all; or separateness and walk-time collapsed into one field, so that something at walk time but not separate, or separate but not at walk time, passes.
     - found: separateness and walk-time stand in two fields and not one: the act is performed by a census outside the walk, and its moment is this walk rather than the inventory's authoring.
   - **C3** DEFECT
     - looking for: a shown_at equal to carrier_authored_at with nothing since; a shown_at outside the walk.
-    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:02:56.192Z; walk 2026-08-09T18:02:56.193Z .. 2026-08-09T18:03:01.588Z.
+    - found: carrier_authored_at 2026-08-10; shown_at 2026-08-09T18:10:40.812Z; walk 2026-08-09T18:10:40.812Z .. 2026-08-09T18:10:46.281Z.
   - **C4** ok
     - looking for: a divergence recorded as "diverged", as a count, as a boolean, or as a pointer to a diff to be read later, rather than as the piece of state.
     - found: not applicable — no divergence was found, so nothing was owed a name.
@@ -387,7 +387,7 @@ Regenerated on every run. 6 walks this run.
     - found: a verdict is admitted, and only because yielded_result reads shown_current.
   - **C7** ok
     - looking for: seat_address absent; seat_fixed_at at or after walk_started_at; the seat relocated between head and emission; a failure written to a log or an exit code while the seat holds a verdict; the seat holding a failure BESIDE a verdict.
-    - found: seat fixed at moment 11 (2026-08-09T18:02:56.192Z), before the walk began at moment 12; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
+    - found: seat fixed at moment 11 (2026-08-09T18:10:40.811Z), before the walk began at moment 12; exactly one occupant: verdict. TWO HALVES UNRUN — see the open lines.
   - **C8** ok
     - looking for: the substrate record written into the walked record; the two emitted as one artifact; the two distinguishable only by reading their content.
     - found: the substrate record stands in _validation/substrate_record.md and the walked record on stdout. Two artifacts, told apart by where they stand rather than by reading them.
